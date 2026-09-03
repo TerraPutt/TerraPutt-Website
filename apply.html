@@ -35,6 +35,12 @@
   @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 300 600; font-display: swap;
     src: url("/assets/fonts/inter-tight-variable-latin.woff2") format("woff2"); }
   :root {
+    /* motion: one clock, one curve (Pass D) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease: ease;
+    --dur-press: 140ms;
+    --dur-ui: 200ms;
+    --dur-scene: 1400ms;
     --paper:    #f3efe6;
     --paper-2:  #ece5d8;
     --ink:      #1b1a16;
@@ -110,9 +116,11 @@
   .pill span {
     display: inline-block; padding: 9px 16px; border: 1px solid var(--ink-faint); border-radius: 999px;
     font-family: "Inter Tight", sans-serif; font-size: 13px; letter-spacing: 0.04em; color: var(--ink-mid);
-    cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease), transform var(--dur-press) var(--ease-out);
   }
   .pill span:hover { border-color: var(--ink-mid); color: var(--ink); }
+  .pill:active span { transform: scale(0.97); }
   .pill input:checked + span { background: var(--green); color: var(--paper); border-color: var(--green); }
   .pill input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 3px; }
   .eyebrow {
@@ -154,7 +162,7 @@
     background: transparent; border: none; border-bottom: 1px solid var(--ink-faint);
     padding: 10px 0; color: var(--ink);
     font-family: "Inter Tight", sans-serif; font-size: 17px; letter-spacing: -0.005em;
-    transition: border-color 0.2s ease;
+    transition: border-color var(--dur-ui) var(--ease);
   }
   .field textarea { resize: vertical; min-height: 84px; line-height: 1.55; }
   .field input:focus-visible, .field textarea:focus-visible { outline: none; border-bottom-color: var(--green); box-shadow: 0 1px 0 var(--green); }
@@ -167,15 +175,28 @@
     border: 1px solid var(--green); border-radius: 999px;
     font-family: "Inter Tight", sans-serif; font-weight: 500; font-size: 13px;
     letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
-    transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.25s ease;
+    position: relative; isolation: isolate;
+    transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui) var(--ease);
   }
+  .submit::after {
+    content: ''; position: absolute; inset: 0; border-radius: 999px; z-index: -1;
+    box-shadow: 0 14px 36px rgba(36,58,40,0.3); opacity: 0;
+    transition: opacity var(--dur-ui) var(--ease); pointer-events: none;
+  }
+  .submit:active { transform: scale(0.97); }
   .submit .ar { width: 16px; height: 1px; background: currentColor; position: relative; }
   .submit .ar::after {
     content: ''; position: absolute; right: 0; top: -3px; width: 6px; height: 6px;
     border-top: 1px solid currentColor; border-right: 1px solid currentColor;
     transform: rotate(45deg);
   }
-  .submit:hover { transform: translateY(-1px); background: var(--green-2); box-shadow: 0 14px 36px rgba(36,58,40,0.3); }
+  .submit:hover { background: var(--green-2); }
+  @media (hover: hover) and (pointer: fine) {
+    .submit:hover { transform: translateY(-1px); }
+    .submit:hover::after { opacity: 1; }
+    .submit:active { transform: scale(0.97); }
+  }
+  .field input:user-invalid, .field textarea:user-invalid { border-bottom-color: var(--brass); }
   .submit:disabled { opacity: 0.72; cursor: progress; transform: none; box-shadow: none; }
   .form-error {
     margin: 0; padding-left: 14px; border-left: 1px solid var(--brass);
@@ -184,8 +205,9 @@
   a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 999px; }
   .foot a:focus-visible { outline-color: var(--on-dark); }
   @media (prefers-reduced-motion: reduce) {
-    .submit, .field input, .field textarea { transition: none; }
-    .submit:hover { transform: none; }
+    .submit, .pill span { transition-property: background-color, color, border-color, opacity; }
+    .submit:hover, .submit:active, .pill:active span { transform: none; }
+    .thanks { transform: none; transition: opacity var(--dur-ui) var(--ease); }
   }
 
   .note {
@@ -194,10 +216,13 @@
   }
 
   /* Thanks state */
-  .thanks { display: none; }
+  .thanks { display: none; opacity: 1; transform: translateY(0); transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out); }
   body.sent .apply-grid { display: none; }
   body.sent .note { display: none; }
-  body.sent .thanks { display: block; }
+  body.sent .thanks {
+    display: block;
+    @starting-style { opacity: 0; transform: translateY(8px); }
+  }
   .thanks .sub { margin-bottom: 0; }
 
   /* FOOTER */
