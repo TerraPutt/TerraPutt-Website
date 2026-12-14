@@ -1,11 +1,8 @@
 [build]
   publish = "."
 
-# Home
-[[redirects]]
-  from = "/"
-  to = "/terraputt-hero.html"
-  status = 200
+# Netlify serves the coastal index.html at /. The earlier alpine page
+# remains available directly at /terraputt-hero.html.
 
 # Application page lives at /apply
 [[redirects]]
@@ -36,6 +33,11 @@
 # Photography, share image, icons — filenames are stable, so cache for 30 days
 [[headers]]
   for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/coast/*.webp"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 

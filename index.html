@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TerraPutt — One green. Every break.</title>
+  <meta name="description" content="A private outdoor putting green that physically reshapes in seconds. Explore the contours and apply for a first installation in Houston.">
+  <meta name="theme-color" content="#101b14">
+  <link rel="canonical" href="https://terraputt.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TerraPutt — One green. Every break.">
+  <meta property="og:description" content="An outdoor putting green that reshapes itself from your phone. First installations by application in Houston.">
+  <meta property="og:url" content="https://terraputt.com/">
+  <meta property="og:image" content="https://terraputt.com/coast/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A TerraPutt putting green overlooking the Pacific at sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/fraunces-normal-300-600-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/fraunces-italic-300-500-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-tight-variable-latin.woff2">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="coast/shore.css">
+  <link rel="stylesheet" href="coast/sculpt.css">
+  <script type="module" src="coast/home.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.6 4.6Q6.6 3.4 7.7 4L20 11.3q1 .7 0 1.4L7.7 20q-1.1.6-1.1-.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="2.6" d="M8.8 5.5v13m6.4-13v13"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></symbol>
+  </svg>
+
+  <header class="mast">
+    <a class="brand" href="#home"><img src="assets/mark.svg" width="48" height="40" alt="">TerraPutt</a>
+    <nav id="menu" aria-label="Main">
+      <a href="#green">The Green</a>
+      <a href="#sculpt" class="js">Sculpt</a>
+      <a href="#contours">Contours</a>
+      <a href="#installation">Installation</a>
+    </nav>
+    <a class="pill" href="./apply.html">Request access <svg><use href="#out"/></svg></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </header>
+
+  <main>
+    <section id="home" aria-label="TerraPutt putting green">
+      <div class="stage">
+        <div class="camera">
+          <picture>
+            <source media="(max-aspect-ratio: 10/11)" srcset="coast/phone-base.webp">
+            <img src="coast/coast-base.webp" fetchpriority="high" alt="A private green on a Pacific headland with a white flag above the sunlit surf">
+          </picture>
+        </div>
+      </div>
+      <div class="opening">
+        <h1>One green.<br><em>Every break.</em></h1>
+        <p>A private putting green that reshapes itself<br class="desk"> in seconds, right from your phone.</p>
+        <button class="watch js"><span class="round"><svg><use href="#play"/></svg></span>Watch it reshape</button>
+        <noscript><a href="#green">Explore the green ↓</a></noscript>
+      </div>
+      <div class="tour-copy">
+        <h2 class="name">Double Plateau</h2>
+        <p></p>
+      </div>
+      <div class="putt-copy" hidden>
+        <div class="cap rule">Same stroke<span id="shot-number"></span></div>
+        <h2 id="shot-title"></h2>
+        <p id="shot-note"></p>
+        <button class="design-link" hidden>Shape your own <svg aria-hidden="true"><use href="#out"/></svg></button>
+      </div>
+      <div class="tour-head">
+        <button class="lines" aria-pressed="true"><i></i>Contour lines</button>
+        <button class="exit">Exit preview <span class="round"><svg><use href="#close"/></svg></span></button>
+      </div>
+      <div class="console js">
+        <div class="ambience">
+          <button class="audio" aria-pressed="false" aria-label="Sound">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span>Sound off</span>
+          </button>
+          <div class="view-select">
+            <button class="location" aria-label="Landscape, Pacific Coast" aria-expanded="false" aria-controls="places">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+              <span>Pacific Coast</span><svg><use href="#down"/></svg>
+            </button>
+            <div id="places" hidden>
+              <div class="cap">Select a landscape</div>
+              <button data-view="coast" aria-pressed="true"><i></i>Pacific Coast</button>
+              <button data-view="alpine" aria-pressed="false"><i></i>Alpine Lake</button>
+              <button data-view="houston" aria-pressed="false"><i></i>Houston Estate</button>
+            </div>
+          </div>
+        </div>
+        <a class="descend" href="#green" aria-label="Scroll to the green"><svg viewBox="0 0 24 40"><path d="M12 2v34m-7-7 7 7 7-7"/></svg></a>
+        <div class="shot-player" role="group" aria-label="Simulated putts" hidden>
+          <button data-shot="0">Flat</button>
+          <button data-shot="1">Sidehill</button>
+          <button data-shot="2">Double break</button>
+          <button class="shot-toggle round" aria-label="Pause putts"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        </div>
+        <button class="edit-link" hidden>Back to your design <svg aria-hidden="true"><use href="#out"/></svg></button>
+        <div class="player" role="group" aria-label="Preview contours">
+          <button class="selected" data-browse aria-haspopup="dialog" title="Choose a contour">
+            <canvas width="240" height="132" id="profile" aria-hidden="true"></canvas>
+            <span><small class="cap">Contour <b class="num">01</b> <span>/ 13</span></small><span class="name">Double Plateau</span></span>
+          </button>
+          <div class="arrows">
+            <button class="round prev" aria-label="Previous contour"><svg><use href="#right"/></svg></button>
+            <button class="round next" aria-label="Next contour"><svg><use href="#right"/></svg></button>
+          </div>
+          <button class="cycle" aria-label="Pause animation">
+            <svg><use href="#pause"/></svg>
+          </button>
+        </div>
+      </div>
+      <p role="status" class="sr" id="status"></p>
+    </section>
+
+    <section id="green" class="editorial">
+      <figure class="macro">
+        <img src="assets/dew.webp" loading="lazy" decoding="async" alt="Low sunlight catching a golf ball on the contours of a dew-covered green" width="1122" height="1402">
+      </figure>
+      <div class="story">
+        <div class="cap rule">The green</div>
+        <h2>Same spot.<br><em>Different putt.</em></h2>
+        <p>Choose a contour on your phone and the ground beneath the turf rises and falls. Make the same stroke from the same spot and watch the ball take a different line.</p>
+        <button class="see-putts js"><span class="round"><svg aria-hidden="true"><use href="#play"/></svg></span>Compare three putts</button>
+        <div class="answers">
+          <details name="green" open>
+            <summary>Change the slope in seconds</summary>
+            <p>Go from a level green to a double break. The surface holds its shape until you change it again.</p>
+          </details>
+          <details name="green">
+            <summary>Design a putt of your own</summary>
+            <p>Raise a ridge, soften a slope or carve a hollow. Start with a contour from the library or draw one by hand.</p>
+          </details>
+          <details name="green" id="outside">
+            <summary>Leave it out year-round</summary>
+            <p>We designed TerraPutt for rain, irrigation and summer sun. Our outdoor specifications call for IP66 weather sealing, operation from −10 to 110°F and 5,000 hours of UV exposure.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="sculpt" class="js" aria-labelledby="sculpt-title">
+      <div class="sculpt-copy">
+        <div class="cap rule">The TerraPutt app</div>
+        <h2 id="sculpt-title">Draw a contour.<br><em>Watch it rise.</em></h2>
+        <p id="sculpt-instructions">Drag across the map to raise a ridge or carve a hollow. See your design take shape as you draw.</p>
+      </div>
+      <figure class="sculpt-model">
+        <canvas id="sculpt-model" tabindex="0" aria-label="Your green in 3D. Drag or press the left and right arrow keys to rotate."></canvas>
+        <figcaption><svg viewBox="0 0 32 19" aria-hidden="true"><path d="M9 15C-7 11 1 3 16 3s23 8 4 13m4-5-5 5 6 2"/></svg>Drag to rotate <span class="height-span">Low to high <bdi id="height-now"></bdi> / 4″</span></figcaption>
+      </figure>
+      <div class="sculpt-device">
+        <div class="sculpt-screen">
+          <div class="sculpt-device-title"><img src="assets/mark.svg" alt="" width="34" height="28">TerraPutt</div>
+          <div class="sculpt-brushes" role="group" aria-label="Drawing tools">
+            <button type="button" data-brush="raise" aria-pressed="true">Raise</button>
+            <button type="button" data-brush="lower" aria-pressed="false">Lower</button>
+            <button type="button" data-brush="soften" aria-pressed="false">Soften</button>
+          </div>
+          <canvas id="sculpt-map" tabindex="0" role="application" aria-label="Draw on your green" aria-describedby="sculpt-instructions sculpt-keys"></canvas>
+          <span id="sculpt-keys" class="sr">Use the arrow keys to move your brush and Space to draw. Press Control Z to undo.</span>
+          <div class="sculpt-tools">
+            <button type="button" data-edit="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-6 5 6 5M3 10h12a6 6 0 0 1 0 12h-4"/></svg>Undo</button>
+            <button type="button" data-browse="sculpt" aria-haspopup="dialog" disabled><svg aria-hidden="true"><use href="#tiles"/></svg>Presets</button>
+            <button type="button" data-edit="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5v6h6M3.8 10a8.5 8.5 0 1 1 1 6"/></svg>Reset</button>
+          </div>
+          <button type="button" class="sculpt-view">View on the green <svg aria-hidden="true"><use href="#out"/></svg></button>
+          <span id="sculpt-feedback" role="status" class="sr"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contours" aria-label="Contour library">
+      <div class="collection-top">
+        <div class="cap rule">Contour library</div>
+        <button class="browse js" data-browse aria-haspopup="dialog"><svg><use href="#tiles"/></svg>Explore 13 examples</button>
+      </div>
+      <div class="exhibit">
+        <div class="model">
+          <div class="model-stage">
+            <canvas id="relief" tabindex="0" aria-label="Rotatable putting green. Drag or use left and right arrow keys to turn."></canvas>
+          </div>
+          <div class="rotate"><svg viewBox="0 0 32 19"><path d="M9 15C-7 11 1 3 16 3s23 8 4 13m4-5-5 5 6 2"/></svg>Drag to rotate</div>
+        </div>
+        <div class="reading">
+          <div class="cap"><span class="num">01</span> / 13 &nbsp; — &nbsp; <span class="group">Features</span></div>
+          <h2 class="name">Double Plateau</h2>
+          <p>Two levels separated by a soft rise. Give the ball enough pace to clear the ridge and settle on the upper shelf.</p>
+          <div class="arrows js">
+            <button class="round prev" aria-label="Previous contour"><svg><use href="#right"/></svg></button>
+            <button class="round next" aria-label="Next contour"><svg><use href="#right"/></svg></button>
+            <button class="on-green">View on the green <svg><use href="#out"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <noscript>Flat · Uphill · Downhill · Sidehill Break · Backstop · Center Bowl · Double Plateau · Golden Bell · Pinehurst Crown · Whirlpool · The Crater · Serpentine · Three Terraces</noscript>
+    </section>
+
+    <section id="installation">
+      <img alt="A putting green beside a reflecting pool under a live oak in a Houston garden at sunset" src="coast/houston-base.webp" loading="lazy" decoding="async" width="1672" height="941">
+      <div>
+        <div class="cap rule">Houston, Texas</div>
+        <h2>Made for<br><em>your grounds.</em></h2>
+        <button class="visit-estate js"><span class="round"><svg aria-hidden="true"><use href="#out"/></svg></span>Explore the Houston estate</button>
+        <p>We’re inviting Houston homeowners to apply for our first installations. As a Founding Owner, you’ll work directly with our team to shape the green around your landscape and the putts you want to play.</p>
+        <a class="pill" href="./apply.html">Request access <svg><use href="#out"/></svg></a>
+        <small>Pricing on application</small>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="48" height="40">TerraPutt</a>
+    <small>© TerraPutt &nbsp; · &nbsp; Installation imagery is illustrative.</small>
+    <a href="#home">Back to top <svg><use href="#right"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="choose">
+    <div class="dialog-head">
+      <h2 id="choose">Choose a <em>contour.</em></h2>
+      <button class="round dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="choices"></div>
+  </dialog>
+</body>
+</html>

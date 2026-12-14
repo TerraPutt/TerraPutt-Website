@@ -6,382 +6,352 @@
 <title>TerraPutt — Founding Owner application</title>
 <meta name="description" content="Apply to be a Founding Owner of one of the first TerraPutt installations. Houston area, by application.">
 <link rel="canonical" href="https://terraputt.com/apply">
-<meta name="theme-color" content="#f3efe6">
+<meta name="theme-color" content="#f6f5ee">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TerraPutt">
 <meta property="og:url" content="https://terraputt.com/apply">
 <meta property="og:title" content="Become a Founding Owner — TerraPutt">
 <meta property="og:description" content="The first TerraPutt installations are commissioned by application. Houston area.">
-<meta property="og:image" content="https://terraputt.com/assets/og-image.jpg">
+<meta property="og:image" content="https://terraputt.com/assets/og-alpine.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TerraPutt — The ground, on command.">
+<meta property="og:image:height" content="676">
+<meta property="og:image:alt" content="TerraPutt outdoor putting green at sunset">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Become a Founding Owner — TerraPutt">
 <meta name="twitter:description" content="The first TerraPutt installations are commissioned by application. Houston area.">
-<meta name="twitter:image" content="https://terraputt.com/assets/og-image.jpg">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/fraunces-normal-300-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/fraunces-italic-300-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-tight-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:image" content="https://terraputt.com/assets/og-alpine.jpg">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+<link rel="preload" href="./assets/fonts/fraunces-normal-300-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/fraunces-italic-300-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/inter-tight-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./base.css">
 <style>
-  /* Self-hosted type (Fraunces + Inter Tight, OFL). Latin subsets only. */
-  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 300 600; font-display: swap;
-    src: url("/assets/fonts/fraunces-normal-300-600-latin.woff2") format("woff2"); }
-  @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 300 500; font-display: swap;
-    src: url("/assets/fonts/fraunces-italic-300-500-latin.woff2") format("woff2"); }
-  @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 300 600; font-display: swap;
-    src: url("/assets/fonts/inter-tight-variable-latin.woff2") format("woff2"); }
-  :root {
-    /* motion: one clock, one curve (Pass D) */
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease: ease;
-    --dur-press: 140ms;
-    --dur-ui: 200ms;
-    --dur-scene: 1400ms;
-    --paper:    #f3efe6;
-    --paper-2:  #ece5d8;
-    --ink:      #1b1a16;
-    --ink-mid:  rgba(27,26,22,0.66);
-    --ink-dim:  rgba(27,26,22,0.64);   /* text only — 4.9:1 on paper */
-    --ink-faint:rgba(27,26,22,0.18);
-    --ink-hint: rgba(27,26,22,0.52);   /* placeholders: a hint, visibly lighter than entered text */
-    --green:    #2f4a33;
-    --green-2:  #243a28;
-    --brass:    #9a7b46;
-    --border:   rgba(27,26,22,0.14);
-    --stage:    #0c0b0a;
-    --on-dark:      #f1ece2;
-    --on-dark-mid:  rgba(241,236,226,0.64);
-    --on-dark-dim:  rgba(241,236,226,0.40);
+  body {
+    --muted: #55605a;
+    --line: #a5aaa3;
+    --error: #963619;
+    font-family: "Inter Tight", system-ui, sans-serif;
+    line-height: 1.5;
   }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0; padding: 0; min-height: 100%;
-    background: var(--paper); color: var(--ink);
-    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, Helvetica, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    font-feature-settings: "ss01";
-    line-height: 1.6;
+  body, main { background: #f6f5ee; color: #15231d; }
+  main {
+    display: grid;
+    grid-template-columns: 46% minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100svh;
   }
-  a { color: inherit; }
+  h1, h2, p { margin: 0; }
+  h1, h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 300;
+    font-optical-sizing: auto;
+    line-height: 1;
+    letter-spacing: -.03em;
+  }
+  h1 { font-size: clamp(44px, 4.75vw, 110px); }
+  h2 { font-size: clamp(40px, 3.7vw, 64px); }
+  em { font-style: italic; font-weight: 330; letter-spacing: -.016em; }
+  .invitation {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 80px;
+    align-self: start;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(26px, 4vh, 60px) 4vw clamp(42px, 7vh, 96px);
+    color: white;
+    background: #15231d;
+    isolation: isolate;
+  }
+  .invitation > img, .invitation::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% center;
+    z-index: -2;
+  }
+  .invitation::after {
+    content: "";
+    background: linear-gradient(180deg, rgb(6 15 10 / .65), transparent 25%, transparent 42%, rgb(6 15 10 / .66) 74%, rgb(6 15 10 / .92));
+    z-index: -1;
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: inherit;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .location, .field > label, legend {
+    font-weight: 550;
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .location {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    letter-spacing: .19em;
+  }
+  .location::before { content: ""; width: 36px; height: 1px; background: currentColor; }
+  .invitation .copy { max-width: 42ch; margin-top: 24px; font-size: clamp(16px, 1.22vw, 21px); text-wrap: pretty; }
 
-  /* NAV */
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 22px 40px;
-    background: rgba(243,239,230,0.9);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
+  .application {
+    width: min(100% - 11vw, 620px);
+    align-self: center;
+    justify-self: center;
+    padding: clamp(44px, 6vh, 100px) 0;
   }
-  .nav .wordmark {
-    font-family: "Fraunces", serif; font-weight: 500; font-size: 21px;
-    letter-spacing: 0.01em; color: var(--ink); text-decoration: none;
+  .intro { color: var(--muted); max-width: 52ch; font-size: 16px; margin-top: 14px; text-wrap: pretty; }
+  form { margin-top: 34px; }
+  form, .row { display: grid; gap: 26px; }
+  .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field { display: flex; flex-direction: column; min-width: 0; }
+  .optional { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+  .field input, textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    font: inherit;
+    padding: 10px 0;
+    color: inherit;
+    transition: border-color .2s ease;
   }
-  .nav .wordmark .p { color: var(--ink-mid); }
-  .nav .back {
-    font-family: "Inter Tight", sans-serif;
-    font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
-    text-transform: uppercase; text-decoration: none; color: var(--ink-mid);
-    display: inline-flex; align-items: center; gap: 10px;
+  textarea { resize: vertical; min-height: 70px; }
+  ::placeholder { opacity: 1; color: #626a65; }
+  .field input:user-invalid { border-bottom-color: var(--error); }
+  .field input:focus, textarea:focus {
+    outline: none;
+    border-color: currentColor;
+    box-shadow: 0 1px currentColor;
   }
-  .nav .back .ar { width: 16px; height: 1px; background: currentColor; position: relative; }
-  .nav .back .ar::before {
-    content: ''; position: absolute; left: 0; top: -3px; width: 6px; height: 6px;
-    border-left: 1px solid currentColor; border-bottom: 1px solid currentColor;
-    transform: rotate(45deg);
+  fieldset, legend { margin: 0; border: 0; padding: 0; min-width: 0; }
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 12px;
   }
-
-  /* PAGE */
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 168px 40px 120px; }
-  .apply-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 80px; align-items: start; margin-top: 8px; }
-  /* what happens next */
-  .next { position: sticky; top: 110px; }
-  .next .n-label {
-    font-family: "Inter Tight", sans-serif; font-size: 12px; font-weight: 500;
-    letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 14px;
-  }
-  .next ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-  .next li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--border); }
-  .next .n-num { font-family: "Fraunces", serif; font-style: italic; font-weight: 400; font-size: 22px; color: var(--brass-text, #7d5f2e); line-height: 1; padding-top: 2px; }
-  .next .n-title { font-family: "Inter Tight", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
-  .next .n-body { font-size: 15px; line-height: 1.6; color: var(--ink-mid); }
-  /* pill choices */
-  .pills { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
-  .pill { position: relative; }
-  .pill input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .pill span {
-    display: inline-block; padding: 9px 16px; border: 1px solid var(--ink-faint); border-radius: 999px;
-    font-family: "Inter Tight", sans-serif; font-size: 13px; letter-spacing: 0.04em; color: var(--ink-mid);
-    cursor: pointer;
-    transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease), transform var(--dur-press) var(--ease-out);
-  }
-  .pill span:hover { border-color: var(--ink-mid); color: var(--ink); }
-  .pill:active span { transform: scale(0.97); }
-  .pill input:checked + span { background: var(--green); color: var(--paper); border-color: var(--green); }
-  .pill input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 3px; }
-  .eyebrow {
-    font-family: "Inter Tight", sans-serif;
-    font-size: 12px; font-weight: 500; letter-spacing: 0.26em;
-    text-transform: uppercase; color: var(--ink-dim);
-    display: inline-flex; align-items: center; gap: 12px; margin: 0 0 24px;
-  }
-  .eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--brass); }
-  h1 {
-    font-family: "Fraunces", serif; font-weight: 300; font-optical-sizing: auto;
-    font-size: clamp(40px, 7vw, 68px); line-height: 1.0; letter-spacing: -0.02em;
-    margin: 0 0 24px; color: var(--ink);
-  }
-  h1 em {
-    font-style: italic; font-weight: 400; color: var(--green);
-  }
-  .sub {
-    font-size: 18px; line-height: 1.6; color: var(--ink-mid);
-    margin: 0 0 14px; max-width: 50ch;
-  }
-  .price {
-    font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--ink-dim); margin: 0 0 52px;
-  }
-
-  /* FORM */
-  form { display: flex; flex-direction: column; gap: 26px; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-  .field { display: flex; flex-direction: column; gap: 10px; }
-  .field label, .field .label {
-    font-family: "Inter Tight", sans-serif;
-    font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--ink-dim);
-  }
-  .field label .opt { color: var(--ink-dim); font-weight: 400; letter-spacing: 0.06em; }
-  .field input,
-  .field textarea {
-    background: transparent; border: none; border-bottom: 1px solid var(--ink-faint);
-    padding: 10px 0; color: var(--ink);
-    font-family: "Inter Tight", sans-serif; font-size: 17px; letter-spacing: -0.005em;
-    transition: border-color var(--dur-ui) var(--ease);
-  }
-  .field textarea { resize: vertical; min-height: 84px; line-height: 1.55; }
-  .field input:focus-visible, .field textarea:focus-visible { outline: none; border-bottom-color: var(--green); box-shadow: 0 1px 0 var(--green); }
-  .field input::placeholder, .field textarea::placeholder { color: var(--ink-hint); }
-
-  .submit {
-    margin-top: 14px; align-self: flex-start;
-    display: inline-flex; align-items: center; gap: 12px;
-    padding: 16px 30px; background: var(--green); color: var(--paper);
-    border: 1px solid var(--green); border-radius: 999px;
-    font-family: "Inter Tight", sans-serif; font-weight: 500; font-size: 13px;
-    letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
-    position: relative; isolation: isolate;
-    transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui) var(--ease);
-  }
-  .submit::after {
-    content: ''; position: absolute; inset: 0; border-radius: 999px; z-index: -1;
-    box-shadow: 0 14px 36px rgba(36,58,40,0.3); opacity: 0;
-    transition: opacity var(--dur-ui) var(--ease); pointer-events: none;
-  }
-  .submit:active { transform: scale(0.97); }
-  .submit .ar { width: 16px; height: 1px; background: currentColor; position: relative; }
-  .submit .ar::after {
-    content: ''; position: absolute; right: 0; top: -3px; width: 6px; height: 6px;
-    border-top: 1px solid currentColor; border-right: 1px solid currentColor;
-    transform: rotate(45deg);
-  }
-  .submit:hover { background: var(--green-2); }
-  @media (hover: hover) and (pointer: fine) {
-    .submit:hover { transform: translateY(-1px); }
-    .submit:hover::after { opacity: 1; }
-    .submit:active { transform: scale(0.97); }
-  }
-  .field input:user-invalid, .field textarea:user-invalid { border-bottom-color: var(--brass); }
-  .submit:disabled { opacity: 0.72; cursor: progress; transform: none; box-shadow: none; }
-  .form-error {
-    margin: 0; padding-left: 14px; border-left: 1px solid var(--brass);
-    font-size: 14px; line-height: 1.55; color: var(--ink-mid); max-width: 44ch;
-  }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 999px; }
-  .foot a:focus-visible { outline-color: var(--on-dark); }
-  @media (prefers-reduced-motion: reduce) {
-    .submit, .pill span { transition-property: background-color, color, border-color, opacity; }
-    .submit:hover, .submit:active, .pill:active span { transform: none; }
-    .thanks { transform: none; transition: opacity var(--dur-ui) var(--ease); }
-  }
-
-  .note {
-    margin-top: 30px; font-size: 13px; line-height: 1.7; color: var(--ink-dim);
-    max-width: 48ch;
-  }
-
-  /* Thanks state */
-  .thanks { display: none; opacity: 1; transform: translateY(0); transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out); }
-  body.sent .apply-grid { display: none; }
-  body.sent .note { display: none; }
-  body.sent .thanks {
+  .options label { position: relative; cursor: pointer; }
+  .options input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .options span {
     display: block;
-    @starting-style { opacity: 0; transform: translateY(8px); }
+    padding: 10px clamp(12px, 1.17vw, 21px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 14px;
+    text-align: center;
+    transition: border-color .2s ease, color .2s ease, background-color .2s ease;
   }
-  .thanks .sub { margin-bottom: 0; }
-
-  /* FOOTER */
-  .foot {
-    background: var(--stage); color: var(--on-dark-dim);
-    padding: 30px 40px;
-    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  .options input:checked + span { color: white; border-color: #15231d; background: #15231d; }
+  .actions { display: flex; align-items: center; gap: 16px 28px; flex-wrap: wrap; }
+  .actions p { color: var(--muted); font-size: 14px; }
+  .submit {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 17px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: #15231d;
+    color: white;
+    font: 500 15px/1.4 "Inter Tight", sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .2s ease, transform .14s ease;
   }
-  .foot .wordmark { font-family: "Fraunces", serif; font-weight: 500; font-size: 17px; color: var(--on-dark); text-decoration: none; }
-  .foot .wordmark .p { color: var(--on-dark-mid); }
-  .foot .f-meta { font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
-
-  @media (max-width: 900px) {
-    .apply-grid { grid-template-columns: 1fr; gap: 44px; }
-    .next { position: static; }
+  .submit:disabled { opacity: .7; cursor: progress; }
+  #formError { color: var(--error); }
+  #thanks .submit { margin-top: 28px; }
+  a:focus-visible, button:focus-visible, .options input:focus-visible + span {
+    outline: 2px solid #15231d;
+    outline-offset: 4px;
   }
-  @media (max-width: 640px) {
-    .wrap { padding: 120px 24px 64px; }
-    .nav { padding: 16px 22px; }
-    .row { grid-template-columns: 1fr; gap: 26px; }
-    .submit { width: 100%; justify-content: center; }
-    .foot { padding: 24px; }
+  nav a:focus-visible { outline-color: white; }
+  .back svg, .submit svg { transition: transform .24s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .options label:hover span { border-color: #15231d; }
+    .submit:hover { background-color: #314e3e; }
+    .submit:hover svg { transform: translateX(4px); }
+    .back:hover svg { transform: translateX(-4px); }
+  }
+  .submit:active { transform: scale(.97); }
+  @media (prefers-reduced-motion: reduce) {
+    .submit, .submit svg, .back svg { transform: none !important; transition: none; }
+  }
+  @media (forced-colors: active) {
+    .options input:checked + span { outline: 2px solid CanvasText; font-weight: 700; }
+  }
+  @media (max-width: 1120px) {
+    .application { width: min(100% - 7vw, 620px); }
+    .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 850px), (max-height: 510px) {
+    main { grid-template-columns: 100%; }
+    .invitation { position: relative; min-height: 0; padding: 20px 6vw 36px; gap: clamp(90px, 22vh, 205px); }
+    .invitation::after { background: linear-gradient(180deg, rgb(6 15 10 / .7), transparent 26%, rgb(6 15 10 / .7) 65%, rgb(6 15 10 / .88)); }
+    .location { margin-bottom: 15px; }
+    h1 { font-size: clamp(36px, 10.6vw, 72px); }
+    .invitation .copy { margin-top: 16px; }
+    .application { width: min(88%, 620px); }
+  }
+  @media (max-width: 540px) {
+    .row { grid-template-columns: 1fr; }
+    .options span { font-size: 13px; padding: 12px 4px; }
+    .actions { flex-direction: column; }
+    .submit { width: 100%; }
+  }
+  @media (max-width: 350px) {
+    .options { grid-template-columns: 100%; }
+    .back { font-size: 13px; gap: 5px; }
   }
 </style>
 </head>
 <body>
+<main>
+  <header class="invitation">
+    <img src="assets/alpine.webp" width="1672" height="941" fetchpriority="high" alt="">
+    <nav aria-label="Main">
+      <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="42" height="36">TerraPutt</a>
+      <a class="back" href="./">
+        <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 20 20"><path d="M18 10H2m7-7-7 7 7 7"/></svg>
+        Back
+      </a>
+    </nav>
+    <div>
+      <p class="location">Houston, Texas</p>
+      <h1>Become a<br><em>Founding Owner.</em></h1>
+      <p class="copy">We’re designing our first greens for homes in the Houston area. Tell us about your property and the putts you’d love to play.</p>
+    </div>
+  </header>
 
-<nav class="nav">
-  <a class="wordmark" href="/"><span class="t">Terra</span><span class="p">Putt</span></a>
-  <a class="back" href="/"><span class="ar"></span>Back</a>
-</nav>
+  <section class="application" aria-label="Founding Owner application">
+    <div id="intake">
+      <h2>Your application</h2>
+      <p class="intro">We review every application in confidence. We usually reply within a day or two to discuss your plans and a site visit.</p>
 
-<main class="wrap">
-  <div class="eyebrow">Founding Owners</div>
-  <h1>Become a <em>Founding Owner.</em></h1>
-  <p class="sub">The first installations are commissioned by application. Tell us a little about your home and your game, and we'll be in touch personally — not with a newsletter.</p>
-  <p class="price">Investment-grade installations · Pricing on application</p>
+      <form id="accessForm" name="early-access" method="POST" action="/apply"
+            data-netlify="true" data-netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="early-access">
+        <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
-  <div class="apply-grid">
-  <aside class="next" aria-label="What happens next">
-    <div class="n-label">What happens next</div>
-    <ol>
-      <li><span class="n-num">01</span><div><div class="n-title">We read it</div><div class="n-body">Every application is read by hand, in confidence, usually within a day or two.</div></div></li>
-      <li><span class="n-num">02</span><div><div class="n-title">We call</div><div class="n-body">A conversation about the property, the yard, and your game.</div></div></li>
-      <li><span class="n-num">03</span><div><div class="n-title">We visit</div><div class="n-body">A site assessment, then a design for your green and the configurations you want on call.</div></div></li>
-    </ol>
-  </aside>
+        <div class="row">
+          <div class="field">
+            <label for="firstName">First name</label>
+            <input id="firstName" name="firstName" type="text" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input id="lastName" name="lastName" type="text" autocomplete="family-name" required>
+          </div>
+        </div>
 
-  <form id="accessForm"
-        name="early-access"
-        method="POST"
-        action="/apply"
-        data-netlify="true"
-        data-netlify-honeypot="bot-field"
-        novalidate>
-    <input type="hidden" name="form-name" value="early-access">
-    <p style="display:none">
-      <label>Leave this empty: <input name="bot-field"></label>
-    </p>
+        <div class="row">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" required>
+          </div>
+        </div>
 
-    <div class="row">
-      <div class="field">
-        <label for="firstName">First name</label>
-        <input id="firstName" name="firstName" type="text" autocomplete="given-name" required>
-      </div>
-      <div class="field">
-        <label for="lastName">Last name</label>
-        <input id="lastName" name="lastName" type="text" autocomplete="family-name" required>
-      </div>
+        <fieldset>
+          <legend>Home type</legend>
+          <div class="options">
+            <label><input type="radio" name="homeType" value="Primary residence" required><span>Primary residence</span></label>
+            <label><input type="radio" name="homeType" value="Second home"><span>Second home</span></label>
+            <label><input type="radio" name="homeType" value="Estate"><span>Estate</span></label>
+            <label><input type="radio" name="homeType" value="New build"><span>New build</span></label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <div class="field">
+            <label for="phone">Phone <span class="optional">Optional</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="handicap">Golf handicap <span class="optional">Optional</span></label>
+            <input id="handicap" name="handicap" type="text">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="referral">Referred by <span class="optional">Optional</span></label>
+          <input id="referral" name="referral" type="text" placeholder="A friend, club or designer">
+        </div>
+
+        <div class="field">
+          <label for="message">Your green <span class="optional">Optional</span></label>
+          <textarea id="message" name="message" rows="2" placeholder="Tell us about the space or a hole you have in mind."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="submit">
+            <span>Submit application</span>
+            <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <p>Pricing on application</p>
+        </div>
+        <p id="formError" role="alert" hidden>We couldn’t send your application. Please try again in a moment.</p>
+      </form>
     </div>
 
-    <div class="row">
-      <div class="field">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@domain.com" required>
-      </div>
-      <div class="field">
-        <label for="city">City</label>
-        <input id="city" name="city" type="text" placeholder="Houston, TX" required>
-      </div>
+    <div id="thanks" hidden>
+      <h2 tabindex="-1">Application <em>received.</em></h2>
+      <p class="intro">Thank you. We’ll be in touch personally to talk about your property and arrange the next steps.</p>
+      <a class="submit" href="./">Return to TerraPutt</a>
     </div>
-
-    <div class="field">
-      <span class="label" id="homeTypeLabel">Home type</span>
-      <div class="pills" role="radiogroup" aria-labelledby="homeTypeLabel">
-        <label class="pill"><input type="radio" name="homeType" value="Primary residence" required><span>Primary residence</span></label>
-        <label class="pill"><input type="radio" name="homeType" value="Second home"><span>Second home</span></label>
-        <label class="pill"><input type="radio" name="homeType" value="Estate"><span>Estate</span></label>
-        <label class="pill"><input type="radio" name="homeType" value="New build"><span>New build</span></label>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="field">
-        <label for="phone">Phone <span class="opt">— optional</span></label>
-        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 (713) …">
-      </div>
-      <div class="field">
-        <label for="handicap">Golf handicap <span class="opt">— optional</span></label>
-        <input id="handicap" name="handicap" type="text" placeholder="e.g. 8">
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="referral">Referred by <span class="opt">— optional</span></label>
-      <input id="referral" name="referral" type="text" placeholder="A friend, your club, a builder or designer…">
-    </div>
-
-    <div class="field">
-      <label for="message">Anything you'd like us to know <span class="opt">— optional</span></label>
-      <textarea id="message" name="message" rows="4" placeholder="The hole you'd build first. Where it would go in the yard. What you're looking for."></textarea>
-    </div>
-
-    <button type="submit" class="submit">Submit application <span class="ar"></span></button>
-    <p class="form-error" id="formError" role="alert" hidden>That didn't go through. Please try once more in a moment.</p>
-  </form>
-  </div>
-
-  <div class="thanks">
-    <h1>Received.<br><em>We'll be in touch.</em></h1>
-    <p class="sub">Someone from TerraPutt will reach out personally — usually within a day or two — to learn more about your property and your game. No autoresponder, no list.</p>
-  </div>
-
-  <p class="note">We read every application by hand, in confidence. The first installations are limited and Houston-area; we'll tell you honestly where things stand.</p>
+  </section>
 </main>
-
-<div class="foot">
-  <a class="wordmark" href="/"><span class="t">Terra</span><span class="p">Putt</span></a>
-  <span class="f-meta">Houston, Texas · By application · © TerraPutt</span>
-</div>
-
 <script>
   const form = document.getElementById('accessForm');
-  const submitBtn = form.querySelector('.submit');
-  const formError = document.getElementById('formError');
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    formError.hidden = true;
-    submitBtn.disabled = true;
-    const body = new URLSearchParams(new FormData(form)).toString();
+  const submit = form.querySelector('.submit');
+  const error = document.getElementById('formError');
+  const thanks = document.getElementById('thanks');
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+
+    error.hidden = true;
+    submit.disabled = true;
+    submit.querySelector('span').textContent = 'Sending…';
     try {
-      const res = await fetch(form.getAttribute('action') || '/apply', {
+      const response = await fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body,
+        body: new URLSearchParams(new FormData(form)),
       });
-      if (!res.ok) throw new Error('Submit failed: ' + res.status);
-      document.body.classList.add('sent');
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-    } catch (err) {
-      console.error('[early-access] submit error', err);
-      formError.hidden = false;
+      if (!response.ok) throw new Error('Submission failed');
+      document.getElementById('intake').hidden = true;
+      thanks.hidden = false;
+      thanks.querySelector('h2').focus();
+    } catch {
+      error.hidden = false;
     } finally {
-      submitBtn.disabled = false;
+      submit.disabled = false;
+      submit.querySelector('span').textContent = 'Submit application';
     }
   });
 </script>
-
 </body>
 </html>

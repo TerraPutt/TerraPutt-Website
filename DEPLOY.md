@@ -6,9 +6,12 @@ Static site, deployed to Netlify. Form submissions from [apply.html](apply.html)
 
 | Path | Purpose |
 |---|---|
-| `terraputt-hero.html` | Hero (served at `/`) |
+| `index.html` | Homepage at `/` with Pacific Coast, Alpine Lake and Houston Estate views |
+| `coast/` | Responsive imagery, WebGL scenes, same-stroke demo, contour editor, scale model and styles |
+| `base.css`, `ambience.js`, `assets/` | Shared typography, optional sound and supporting images |
+| `terraputt-hero.html` | Earlier standalone alpine design |
 | `apply.html` | Founding Owner application form, served at `/apply` (`/follow` redirects here) |
-| `netlify.toml` | Publish config + root redirect + security headers |
+| `netlify.toml` | Publish config, application redirects and security headers |
 
 ## First-time deploy
 
@@ -47,7 +50,20 @@ Free tier: 100 submissions/month. Past that, $19/mo for 1000.
 
 ```bash
 python -m http.server 8000
-# open http://localhost:8000/terraputt-hero.html
+# open http://localhost:8000/
 ```
 
-Forms don't submit locally (Netlify only intercepts on their infra); test form wiring after first deploy.
+The local server serves the form without processing applications. Test the form on the deployed site.
+
+## Preview builds
+
+With Node.js, `jszip` and `sharp` available, run the following from the website directory.
+
+```bash
+node tools/preview.cjs
+node tools/preview.cjs --compact
+```
+
+The first command writes the deployable `TerraPutt-Website.zip` and the self-contained `TerraPutt-Offline.zip` under `dist/coastal/`. The compact command creates `TerraPutt-Preview.html` with compressed images. Both offline previews disable form submission.
+
+To check the interactive build, play the three putts, open **Shape your own**, choose a preset and draw on it. Verify the low-to-high reading stays at or below four inches, then open **View on the green**, switch landscapes and return to the editor. The prior edit should still be available to undo.
