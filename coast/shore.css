@@ -404,7 +404,7 @@ dialog::backdrop { background:rgb(5 15 11 / .73); }
 .camera[data-place=houston] img { object-position:71% 50%; }
 .tour .camera[data-place=houston] { --origin:71% 83%; --zoom:1.1; }
 .putting .camera[data-place=houston] { --zoom:1; }
-#places [data-view=houston] i { background-image:url('houston-base.webp'); }
+#places [data-view=houston] i { background-image:url('houston-grounds.webp'); }
 #places { max-height:calc(100dvh - 115px); overflow:auto; }
 #places button { font-size:15px; }
 .designing .tour-copy { display:block; position:absolute; left:var(--inset); top:24%; width:39%; }

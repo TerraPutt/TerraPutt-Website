@@ -70,10 +70,12 @@ vec3 movingWater(sampler2D plate,vec2 p,vec2 dims,float pacific,float seconds,ve
   bool tall=dims.x<1000.;
   if(pacific<0.) {
     // The pool is behind the clipped hedge. Protect the coping and pin.
-    if(p.y<483. || p.y>554. || p.x<684.)return base;
+    if(p.y<483. || p.y>556. || p.x<684.)return base;
     float x=p.x-904.;
-    float edge=clamp(min(p.y-(487.+.029*x),514.+.056*x-p.y)/4.,0.,1.);
-    float mask=edge*smoothstep(684.,835.,p.x)*smoothstep(3.,6.,abs(p.x-1239.));
+    // Follow both sides of the pool, including the angled far-left corner.
+    float back=488.+max(-.061*x,.031*x);
+    float edge=clamp(min(p.y-back,510.+.060*x-p.y)/4.,0.,1.);
+    float mask=edge*smoothstep(684.,835.,p.x)*smoothstep(3.,6.,abs(p.x-1238.5));
     float a=sin(.047*x+.85*p.y+seconds*2.7+.66*sin(.17*x+seconds));
     float b=cos(.116*x+1.83*p.y-seconds*2.23+.72*a);
     vec2 shift=vec2(.36*b,1.14*a+.82*b)*mask;

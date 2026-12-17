@@ -360,13 +360,14 @@ pause(reduce.matches);
 
 // Only the selected composition is fetched on first paint. A new landscape
 // is decoded before crossfading to it, even on a slow connection.
+// Use the original installation photograph in both Houston orientations.
+const estatePhoto=$('#installation > img').src;
 const variants={
-  houston:['coast/houston-base.webp','coast/houston-base.webp'],
+  houston:[estatePhoto,estatePhoto],
   coast:['coast/coast-base.webp','coast/phone-base.webp'],
   alpine:['coast/alpine-base.webp','coast/alpine-tall-base.webp']
 };
 const detailViews={
-  houston:['coast/houston-hd.webp','coast/houston-hd.webp'],
   coast:['coast/coast-hd.webp','coast/phone-hd.webp'],
   alpine:['coast/alpine-hd.webp','coast/alpine-tall-hd.webp']
 };
@@ -431,6 +432,7 @@ for(const event of ['transitionrun','transitionend','transitioncancel']) {
 // zoom. Keep the current texture live until the higher tier has decoded.
 function refine(token) {
   if(token!==pending || !scene || !inView || document.hidden || !lens)return;
+  if(!detailViews[place])return;
   const state=detail;
   state.started=true;
   const net=navigator.connection;
@@ -600,16 +602,7 @@ function estatePanel(panel) {
       reduce.addEventListener('change',sync);
       dialog.addEventListener('close',sync);
       sync();
-      if(navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType))return;
-      if(Math.max(panel.clientWidth,panel.clientHeight*1.78)*devicePixelRatio>image.naturalWidth) {
-        const hd=new Image();
-        hd.fetchPriority='low';
-        hd.src=detailViews.houston[0];
-        await hd.decode();
-        estate?.upgrade(hd);
-        sync();
-      }
-    } catch { /* The poster or base texture remains available. */ }
+    } catch { /* Keep the original photograph visible without WebGL. */ }
   });
   panel.addEventListener('lost',()=>{
     estate=null;

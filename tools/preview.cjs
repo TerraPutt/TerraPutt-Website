@@ -324,9 +324,10 @@ async function compact() {
   for (const file of assets.keys()) {
     if (!file.endsWith('.webp'))continue;
     const desktop=file.endsWith('-uhd.webp');
-    const estate=file==='coast/houston-hd.webp';
-    const portrait=!estate && file.endsWith('-hd.webp');
-    const poster=/\/(coast|alpine|houston)-base\.webp$/.test(file);
+    // Preserve the single native Houston image in the preview too.
+    if(file==='coast/houston-grounds.webp')continue;
+    const portrait=file.endsWith('-hd.webp');
+    const poster=/\/(coast|alpine)-base\.webp$/.test(file);
     const fallback=['coast/coast.webp','coast/phone.webp','assets/alpine-tall.webp'].includes(file);
     const png=process.env.TP_MASTER_DIR && desktop
       ? path.join(process.env.TP_MASTER_DIR,'stitched-'+path.basename(file,'-uhd.webp')+'.png')
@@ -337,7 +338,6 @@ async function compact() {
     // frame and the static images reserved for devices without WebGL.
     const [quality,width]=
       desktop ? [59] :
-      estate ? [48] :
       portrait ? [50,1450] :
       poster ? [41,1440] :
       fallback ? [36,1240] :
