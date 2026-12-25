@@ -1,0 +1,53 @@
+.setting-row {margin:clamp(20px,1.79vw,35px) 0 11px;display:flex;align-items:center;justify-content:space-between;min-height:22px}
+.setting-row .cap,.nine-meta .cap{color:#e6d8b9;letter-spacing:.14em}
+.setting-row button,.restart-prompt button {font-size:clamp(13px,.96vw,18px);color:#f4dab0;text-decoration:underline;text-underline-offset:4px}
+.nine-stops {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,.85vw,21px)}
+.nine-stops button {position:relative;min-width:0;isolation:isolate;border-radius:5px;overflow:hidden;aspect-ratio:1.62;display:flex;align-items:end;justify-content:center}
+.nine-stops button img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .45s}
+.nine-stops button:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0017080d 14%,rgba(1,12,5,.83));border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff52}
+.nine-stops button:after {content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.nine-stops button[aria-pressed=true]:after {box-shadow:inset 0 0 0 2px #f8dfad}
+.nine-stops button[aria-pressed=true] span:before{content:"";position:absolute;top:9px;right:9px;width:16px;height:16px;border-radius:50%;background:#ffebc6;box-shadow:0 1px 5px #0006}
+.nine-stops button[aria-pressed=true] span:after{content:"";position:absolute;top:12px;right:15px;width:4px;height:7px;border:solid #0a2b1c;border-width:0 1.7px 1.7px 0;transform:rotate(45deg)}
+.nine-stops span {white-space:nowrap;font-size:clamp(12px,.96vw,20px);font-weight:500;color:#fff;text-shadow:0 1px 3px #071709b3;margin:0 0 .82em}
+.nine-stops button[aria-pressed=false]:disabled img {opacity:.53}
+.nine-stops button:not(:disabled):hover img {transform:scale(1.07)}
+.nine-stops button:disabled:active{transform:none}
+.nine-intro {min-width:0}
+.nine-score {max-width:none}
+.nine-score ol {display:grid;grid-template-columns:repeat(9,1fr);gap:1.75%;list-style:none;margin:0;width:100%;padding:0}
+.nine-score li {width:100%;aspect-ratio:1}
+.nine-meta span:last-child{font-size:.88em;font-weight:490;font-variant-numeric:tabular-nums}
+.nine-meta {margin-bottom:11px}
+.practice-link {font-size:clamp(15px,1.08vw,22px);font-weight:510;display:inline-flex;align-items:center;color:#f6deb0;gap:.66em;margin-top:10px;min-height:31px;line-height:1.25}
+.practice-link svg {width:1.18em;height:1.18em;transition:transform .35s ease}
+.practice-link:hover svg {transform:translate(2px,-2px)}
+.practice-link:hover{text-decoration:underline;text-underline-offset:5px}
+.restart-prompt {display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:14px;margin-top:12px}
+.restart-prompt span{width:100%}
+.followup {margin-top:18px;border-left:2px solid var(--gold);padding-left:16px}
+.followup p {color:#d2dacf;font-size:clamp(14px,1.02vw,22px);margin-top:.25em}
+.followup strong{font-weight:490}
+.followup button{margin-top:3px}
+#practice .nine-game {align-self:center}
+@media(max-width:1050px),(max-height:707px){
+  #practice .nine-stops button{aspect-ratio:1.43}
+}
+@media(max-width:940px) and (min-width:761px){
+ .nine-stops span{font-size:11px}
+ .nine-stops button[aria-pressed=true] span:before{top:6px;right:6px}
+ .nine-stops button[aria-pressed=true] span:after{top:9px;right:12px}
+ #practice .nine-game {align-self:center}
+}
+@media(max-width:760px){
+ .nine-intro h2 br{display:none}
+ .nine-intro h2 br + em:before{content:" "}
+ #practice .nine-intro h2{font-size:clamp(29px,8.85vw,51px)}
+ .setting-row{margin:16px 0 8px}
+ #practice .nine-stops button{aspect-ratio:1.68;max-height:94px}
+ .nine-stops span{font-size:clamp(11px,3.15vw,15px)}
+ .nine-meta{margin-bottom:9px}
+ .nine-stops button[aria-pressed=true] span:before {top:7px;right:7px}
+ .nine-stops button[aria-pressed=true] span:after {top:10px;right:13px}
+ #practice {row-gap:18px;padding-block:33px}
+}

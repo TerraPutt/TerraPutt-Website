@@ -1,0 +1,97 @@
+#lens .swing-goal>div{display:flex;align-items:center;justify-content:space-between}
+#lens .swing-goal [data-v=sensitivity]{font-size:.84em;gap:.44em;border-radius:24px;min-height:2.1em;padding:0 .64em;margin:-.33em 0 -.23em;color:var(--mint);background:#95ffde17;border:1px solid #afffee42;pointer-events:auto}
+#lens .swing-goal [data-v=sensitivity]:hover{background:#95ffde36}
+#lens .swing-goal [data-v=sensitivity] svg{width:.94em;height:.94em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#lens #putts{
+  margin:auto;width:min(484px,94vw);max-width:94vw;max-height:91dvh;
+  padding:clamp(22px,3vmin,32px);overflow:auto;overscroll-behavior:contain;
+  color:#fff9e8;background:linear-gradient(147deg,#183e32,#0b231d 78%);
+  border:1px solid #d3efd045;border-radius:24px;box-shadow:0 24px 70px #04170e79;
+  font-size:15px;line-height:1.43;scrollbar-width:thin;scrollbar-color:#538c72 transparent;
+  text-align:left;touch-action:pan-y;user-select:text;-webkit-user-select:text;font-variant-numeric:tabular-nums
+}
+#putts::backdrop{background:#05160f82;backdrop-filter:blur(5px)}
+#lens #putts button{transition:background .16s,color .16s}
+#lens #putts button:hover{color:var(--mint)}
+#lens #putts [data-v=dismissSet]{position:absolute;top:15px;right:15px;width:35px;height:35px;border:1px solid #ffe6c843;border-radius:50%}
+#lens #putts [data-v=dismissSet] svg{width:17px}
+#putts .rec-kicker{color:var(--mint);text-transform:uppercase;font-size:10.6px;line-height:1.3;letter-spacing:.14em;font-weight:625;max-width:88%;margin:1px 0 13px}
+#lens #putts h2{font:350 clamp(28px,4.3vmin,38px)/1.09 Fraunces,Georgia,serif;letter-spacing:-.043em;margin:0 0 .34em;color:var(--ivory);text-wrap:balance}
+#lens #putts p{font-size:1em;line-height:1.45;margin:0;max-width:none;letter-spacing:0;color:#f6f5e9dc}
+#lens #putts .rec-note,#lens #putts .rec-key,#lens #putts [data-v=shareStatus]{font-size:.87em;line-height:1.38;color:#c3d8cc}
+#lens #putts .rec-lie{display:flex;gap:15px;align-items:center;background:#4674604a;border:1px solid #e3f8ce30;border-radius:16px;margin:19px 0;padding:14px 18px}
+#lens #putts .rec-lie svg{width:41px;height:41px;color:var(--mint);fill:none;stroke:currentColor;stroke-width:1.8}
+#lens #putts .rec-lie strong{display:block;font-size:1.18em;font-weight:520}
+#lens #putts .rec-lie span{color:var(--mint);font-size:.94em}
+#lens #putts .rec-primary{margin-top:20px;min-height:46px;width:100%;gap:16px;border-radius:32px;background:var(--ivory);color:#112820;font-weight:550}
+#lens #putts .rec-primary:hover{color:#112820;background:var(--mint)}
+#lens #putts button[data-v=resetFit]{display:flex;margin:12px auto 0;font-size:.88em;padding-block:7px;color:var(--mint)}
+#lens #putts .rec-log{margin:18px 0 13px}
+#lens #putts .rec-columns{display:grid;grid-template-columns:14fr 28fr 23fr 35fr;width:100%;gap:0;align-items:center}
+#lens #putts .rec-columns>span:last-child{text-align:right}
+#lens #putts div.rec-columns{text-transform:uppercase;font-size:.69em;letter-spacing:.09em;font-weight:550;color:#c4dbcc;padding-bottom:7px}
+#lens #putts button.rec-columns{min-height:42px;text-align:left;font-size:.94em;line-height:1.1;border-top:1px solid #daffeb2b;font-weight:440}
+#lens #putts button.rec-columns:hover{background:#a9ffe512}
+#lens #putts .rec-columns>span:first-child{display:flex;align-items:center;gap:.5em}
+#lens #putts button.rec-columns svg{width:.74em;height:.85em;color:var(--mint)}
+#lens #putts button.rec-columns span:nth-child(2){position:relative;padding-bottom:8px;width:78%}
+#lens #putts button.rec-columns span:nth-child(2):before{content:"";position:absolute;bottom:1px;left:0;right:0;height:3px;background:linear-gradient(to right,#d9e2cc36 0 48%,var(--mint) 48% 52%,#d9e2cc36 52%);border-radius:2px}
+#lens #putts button.rec-columns span:nth-child(2):after{content:"";position:absolute;bottom:-.5px;background:#ffdc96;box-shadow:0 0 0 1px #134130;border-radius:50%;left:var(--pace);transform:translateX(-50%);width:6px;height:6px}
+#lens #putts .holed{color:var(--mint)}
+#lens #putts .rec-key{border-top:1px solid #daffeb2b;padding-top:.62em;font-size:.79em}
+#lens #putts .rec-fit{display:flex;gap:1em;align-items:center;padding:12px 13px;border:1px solid #bdffd42b;border-radius:14px;background:#a8ffe511}
+#lens #putts .rec-fit p{font-size:.89em}
+#lens #putts .rec-fit button{background:var(--mint);padding:11px 14px;color:#0b271d;font-weight:590;border-radius:26px;font-size:.88em}
+#lens #putts .rec-fit button:hover{background:white;color:#0b271d}
+#lens #putts .rec-footer{display:flex;align-items:center;gap:18px;margin-top:6px}
+#lens #putts .rec-footer button{font-size:.9em;min-height:39px;gap:5px;color:#c9ffe6}
+#lens #putts .rec-footer button:last-child{margin-left:auto;color:#ffe2ad}
+#lens #putts [data-v=shareStatus]{font-size:.82em}
+#lens #putts textarea{display:block;background:#061c14;color:#e7f5e6;font-size:.84em;line-height:1.4;padding:9px;width:100%;min-height:84px;margin-top:8px;user-select:text}
+#lens .shot-browse button[data-v=record]{background:#103b2feb;color:#d7ffea;border-color:#aeffd971}
+#lens .shot-browse button[data-v=record]:hover{background:#245c46}
+#lens .rec-progress{position:absolute;display:flex;align-items:center;gap:18px;padding:11px 12px 11px 19px;border-radius:17px;left:50%;top:max(20px,4dvh);transform:translateX(-50%);z-index:4}
+#lens .rec-progress strong{font-size:.95em;font-weight:550;display:block;white-space:nowrap}
+#lens .rec-progress strong:before{content:"";display:inline-block;margin-right:8px;width:.57em;height:.57em;border-radius:50%;background:#ffa587;vertical-align:.1em}
+#lens [data-v=dots]{display:flex;gap:.32em;margin-top:7px}
+#lens [data-v=dots] i{height:4px;background:#ffffff49;flex:1;border-radius:4px}
+#lens [data-v=dots] i[data-state=made]{background:var(--mint)}
+#lens [data-v=dots] i[data-state=played]{background:#ffe2a3}
+#lens [data-v=stopSet]{min-height:35px;border-radius:24px;border:1px solid #fafff659;padding:0 14px;font-size:.9em}
+#lens [data-v=stopSet]:hover{background:#49806a}
+#lens.recording :is(.vr-tabs,.shot-browse,[data-v=assist],[data-v=lines],[data-v=next],[data-v=compare],[data-v=review],.vr-name [data-v=landscape] svg),
+#lens.shot-viewing :is(.vr-tabs,[data-v=next],[data-v=again],[data-v=library],.vr-name [data-v=landscape] svg){display:none!important}
+#lens:is(.recording,.shot-viewing) .vr-name [data-v=landscape]{pointer-events:none}
+@media(max-width:860px) and (min-height:541px){
+ #lens .rec-progress{top:calc(3.4dvh + 50px);font-size:13px;padding:8px 10px 8px 15px}
+}
+@media(max-width:720px) and (orientation:portrait){
+ #lens[data-mode=solo][data-phase=result] .shot-browse [data-v=library]{display:none}
+ #lens [data-v=record]{order:-1}
+ #lens[data-phase=ready] .shot-browse{gap:5px}
+ #lens[data-phase=ready] .shot-browse button{height:31px;min-height:31px}
+ #lens #putts{font-size:14px;padding:23px 19px;border-radius:21px}
+ #lens #putts .rec-fit{display:block}
+ #lens #putts .rec-fit button{width:100%;margin-top:9px}
+ #lens #putts .rec-footer{gap:12px}
+ #lens #putts .rec-key{font-size:11px}
+ #lens #putts .rec-columns{font-size:.91em}
+ #lens #putts div.rec-columns{font-size:9px;letter-spacing:.05em}
+ #lens #putts .rec-primary{margin-top:13px;min-height:42px}
+ #lens #putts button.rec-columns{min-height:40px}
+ #lens #putts .rec-log{margin:14px 0 11px}
+ #lens #putts button.rec-columns>span:last-child{white-space:normal}
+}
+@media(max-width:374px){
+ #lens #putts .rec-footer{gap:9px}
+ #lens #putts .rec-footer button{font-size:11.3px}
+ #lens #putts .rec-footer button:last-child{white-space:normal}
+}
+@media(max-height:645px) and (orientation:portrait){
+ #lens[data-phase=ready] .shot-browse [data-v=watch]{display:none}
+}
+@media(max-height:540px){
+ #lens .rec-progress{font-size:12px;padding:6px 9px 6px 12px;top:12px}
+ #lens .rec-progress [data-v=stopSet]{min-height:29px}
+ #lens .shot-browse{max-width:58vw;flex-wrap:wrap}
+}

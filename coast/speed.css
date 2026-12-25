@@ -1,0 +1,101 @@
+#lens .shot-browse{position:absolute;left:var(--pad);top:calc(4.45dvh + max(67px,4.2em));display:flex;align-items:center;gap:.57em}
+#lens .shot-browse button,#lens button[data-v=editShape]{border-radius:3em;font-size:.91em;min-height:2.92em;padding:0 1.12em;gap:.55em;line-height:1}
+#lens .shot-browse svg{height:1.23em;width:1.23em;color:var(--mint)}
+#lens .shot-browse button:hover{background:#274837}
+#lens .shot-browse [data-v=look][aria-pressed=true]{color:#132921;background:var(--mint)}
+#lens [data-v=look][aria-pressed=true] svg{color:inherit}
+#lens button[data-v=editShape]{top:calc(4.45dvh + max(67px,4.2em) + 3.73em);height:2.92em}
+#lens .vr-social{top:calc(4.45dvh + max(67px,4.2em) + 3.73em)}
+#lens[data-phase=guest] .vr-social{top:calc(4.45dvh + max(67px,4.2em))}
+#lens .vr-distance.side:before{content:"";display:inline-block;position:static;width:.58em;height:.58em;margin-left:.24em;margin-right:-.1em;border-bottom:2px solid var(--mint);border-left:2px solid var(--mint);background:none;transform-origin:center;transform:rotate(45deg)}
+#lens .vr-readout{left:auto;right:var(--pad);top:calc(4.45dvh + max(67px,4.2em));transform:none;width:clamp(218px,16.7vw,325px);border-radius:1.22em;background:#09251eeb;padding:1.1em 1.17em}
+#lens .swing-goal span{display:block;text-transform:uppercase;font-size:.71em;font-weight:610;letter-spacing:.11em}
+#lens .swing-goal b{display:block;font:450 2.07em/1.11 inherit;font-family:inherit;font-size:2.07em;font-weight:490;letter-spacing:-.027em;line-height:1.18;color:var(--mint);margin-top:.11em}
+#lens .vr-gauge{margin:1.14em 0 1.23em;height:.43em}
+#lens .vr-gauge em{background:#7ff5cd88;box-shadow:0 0 11px #8fffeaad}
+#lens .vr-gauge u{position:absolute;background:var(--mint);width:3px;margin-left:-1.5px;top:-.4em;bottom:-.4em;border-radius:2em}
+#lens .vr-gauge b{z-index:3}
+#lens .vr-gauge i{background:#fff7dfde}
+#lens .vr-readout[data-speed=idle] .vr-gauge b{opacity:0}
+#lens .vr-target{margin-top:.55em;font-size:.84em}
+#lens .vr-target span:last-child{display:inline-block}
+#lens .vr-meter-head{font-size:.95em}
+#lens .vr-meter-head b{font-size:1.08em}
+#lens .vr-readout[data-speed=on] .vr-meter-head b{color:var(--mint)}
+#lens :is(.vr-readout[data-speed=slow],.vr-readout[data-speed=fast]) :is(.vr-target span:first-child,.vr-meter-head b){color:#ffce88}
+#lens .roll-tag{position:absolute;top:0;left:0;display:flex;flex-direction:column;justify-content:center;align-items:center;width:120px;height:49px;border-radius:12px;pointer-events:none;font-variant-numeric:tabular-nums;color:var(--mint);background:#0a241ee8;border-color:#a8ffde99;line-height:1.16;gap:2px}
+#lens .roll-tag span{font-size:11px;color:#fffdea}
+#lens .roll-tag b{font-size:16px;font-weight:550}
+#lens .roll-tag[data-actual=true]{color:#ffd38c;border-color:#ffd38c99}
+#lens:not([data-phase=guest]) .vr-base:not(.result) .vr-copy{left:0;transform:none;width:max-content;max-width:34vw;text-align:left}
+#lens .vr-base:not(.result) .vr-copy span{text-wrap:balance}
+#lens[data-phase=lesson] .vr-copy strong{color:var(--ivory)}
+#lens .vr-readout,#lens .vr-distance,#lens .shot-browse,#lens .roll-tag,#lens [data-v=editShape]{z-index:1}
+#lens .vr-base{z-index:2}
+#lens #vr-places{z-index:7}
+#lens[data-phase=ready] .pov{cursor:ew-resize}
+#lens .vr-distance{max-width:96vw}
+#lens[data-phase=edit] .vr-distance{display:none}
+@media(max-width:1000px){
+ #lens .vr-readout{font-size:13px;width:192px}
+ #lens .vr-base:not(.result) .vr-copy span{font-size:.92em}
+}
+@media(max-width:860px) and (min-height:541px){
+ #lens .shot-browse,#lens .vr-readout{top:calc(4.45dvh + 120px)}
+ #lens button[data-v=editShape],#lens .vr-social{top:calc(4.45dvh + 120px + 3.8em)}
+}
+@media(max-width:720px) and (orientation:portrait){
+ #lens .vr-readout,#lens .shot-browse{top:calc(3.4dvh + 106px)}
+ #lens .shot-browse{align-items:start;flex-direction:column;gap:.52em}
+ #lens .shot-browse button,#lens button[data-v=editShape]{font-size:12px;min-height:34px;height:34px;padding:0 .98em}
+ #lens button[data-v=editShape]{top:calc(3.4dvh + 106px + 82px)}
+ #lens .vr-readout{width:clamp(135px,41.4vw,193px);padding:.91em 1em;font-size:clamp(10.45px,3.08vw,14px)}
+ #lens .swing-goal b{font-size:1.84em}
+ #lens .swing-goal span{letter-spacing:.07em;font-size:.765em}
+ #lens .vr-meter-head{font-size:.98em}
+ #lens .vr-gauge{margin:.98em 0 1.12em}
+ #lens .vr-target{font-size:.87em}
+ #lens .vr-target span:last-child{display:none}
+ #lens[data-phase=draw] .vr-target span:last-child{display:inline}
+ #lens[data-phase=draw] .vr-readout[data-speed=idle] .vr-target span:first-child{display:none}
+ #lens[data-phase=read] .vr-readout{width:max-content;max-width:42vw;padding:.88em 1em}
+ #lens[data-phase=read] .vr-readout :is(.vr-target,.vr-gauge,.vr-meter-head){display:none}
+ #lens[data-phase=read] .swing-goal b{font-size:1.57em}
+ #lens .vr-base{bottom:max(3.5dvh,env(safe-area-inset-bottom));left:4vw;right:4vw}
+ #lens:not([data-phase=guest]) .vr-base:not(.result) .vr-copy{position:absolute;left:0;bottom:0;margin:0;width:43vw;max-width:none;}
+ #lens:not([data-phase=guest]) .vr-base:not(.result) .vr-copy span{font-size:12px}
+ #lens:not([data-phase=guest]) .vr-base:not(.result) .vr-copy strong{font-size:17px}
+ #lens .vr-social{bottom:auto;top:calc(3.4dvh + 188px)}
+ #lens[data-phase=read] .vr-social{left:auto;right:var(--pad);top:auto;bottom:17%}
+ #lens:is([data-phase=rolling],[data-phase=review],[data-phase=swing]) .vr-social{display:none}
+ #lens:is([data-phase=rolling],[data-phase=swing],[data-phase=lesson]) .vr-distance{display:none}
+ #lens:is([data-phase=rolling],[data-phase=swing],[data-phase=review]) .vr-readout{width:38.5vw;padding:.9em}
+ #lens:is([data-phase=rolling],[data-phase=swing],[data-phase=review]) .vr-readout :is(.vr-gauge,.vr-target){display:none}
+ #lens:is([data-phase=rolling],[data-phase=swing],[data-phase=review]) .vr-meter-head{margin-top:.55em}
+ #lens[data-phase=guest] .vr-social{top:auto;bottom:24%;left:50%}
+ #lens .vr-distance.side{font-size:11px}
+ #lens .vr-base .vr-copy{text-shadow:0 1px 6px #02130d,0 1px 3px #02130d}
+ #lens .optics{background:linear-gradient(180deg,#081511c7,#08151126 17%,transparent 29%,transparent 68%,#05110d32 76%,#06140feb),radial-gradient(ellipse 71% 78% at 50% 50%,transparent 48%,#0d170f18 69%,#010908ab 90%,#000 100%)}
+}
+@media(max-width:559px),(max-height:489px){
+ #lens .roll-tag{width:97px;height:42px;border-radius:10px}
+ #lens .roll-tag b{font-size:14px}
+ #lens .roll-tag span{font-size:10px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #lens .vr-readout,#lens .shot-browse{top:calc(4dvh + 46px)}
+ #lens .vr-readout{width:155px;font-size:10.5px;padding:.88em 1em}
+ #lens .swing-goal b{font-size:1.73em}
+ #lens .vr-gauge{margin:.87em 0 .96em}
+ #lens .vr-target{display:none}
+ #lens .shot-browse button,#lens button[data-v=editShape]{min-height:29px;height:29px;font-size:11px}
+ #lens button[data-v=editShape],#lens .vr-social{top:calc(4dvh + 82px)}
+ #lens .vr-base:not(.result) .vr-copy{max-width:31vw}
+ #lens .vr-base:not(.result) .vr-copy span{font-size:11.7px}
+ #lens .vr-distance.side{font-size:11px}
+}
+@media(max-height:400px) and (orientation:landscape){
+ #lens .vr-readout{width:130px;font-size:9.4px}
+ #lens .shot-browse{font-size:10px;gap:.38em}
+ #lens .shot-browse button{padding-inline:.62em}
+}

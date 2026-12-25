@@ -12,7 +12,7 @@ const pad = index => String(index+1).padStart(2,'0');
 const current = () => contours[selected];
 const displayed = () => shot ? putts[shot.index] : design || current();
 let shot=null, design=null, priorPlayback, tracking=0, arrival;
-let selected=0, place='coast', model, scene, elapsed=0, phase=1, light=0, time=0;
+let selected=0, place='coast', scene, elapsed=0, phase=1, light=0, time=0;
 let immersive=false, cycle=!reduce.matches, playing=cycle, inView=false, last=0, raf;
 let previous=0, pending=0, motionSpeed=3.7, returnTo, gallerySource;
 
@@ -86,12 +86,10 @@ function drawMap(canvas, shape, color, from=shape, t=1) {
   ctx.stroke();
 }
 function caption() {
-  const {name,description,group}=current();
+  const {name,description}=current();
   for(const node of $$('.name')) node.textContent=name;
   for(const node of $$('.num')) node.textContent=pad(selected);
-  $('.reading p').textContent=description;
   $('.tour-copy p').textContent=description;
-  $('.reading .group').textContent=group;
   $('.selected').setAttribute('aria-label','Choose a contour, currently '+name);
   drawMap($('#profile'),current(),'#fff');
 }
@@ -118,7 +116,6 @@ function select(index,manual=true) {
   motionSpeed=manual?1.65:3.6;
   phase=(!inView || reduce.matches || !scene)?1:0;
   caption();
-  model?.(selected);
   wake();
 }
 for(const el of $$('.next')) el.onclick=()=>select(selected+1);
@@ -177,7 +174,7 @@ shotToggle.onclick=()=>{
 };
 function openTour(mode,trigger,custom=null) {
   if(!scene) {
-    $('#contours').scrollIntoView();
+    $('#sculpt').scrollIntoView();
     return;
   }
   if(immersive)return;
@@ -238,7 +235,6 @@ $('.watch').onclick=$('.see-putts').onclick=async e=>{
   if(!scene)await arrival;
   openTour('compare',trigger);
 };
-$('.on-green').onclick=e=>openTour('library',e.currentTarget);
 $('.exit').onclick=$('.edit-link').onclick=()=>endTour();
 mapLink.onclick=()=>endTour($('#sculpt'));
 $('.visit-estate').onclick=async e=>{
@@ -265,13 +261,12 @@ function browse(source) {
         dialog.close();
         if(gallerySource.dataset.browse==='sculpt')return loadPreset(contours[i]);
         select(i);
-        if(gallerySource.classList.contains('browse')) $('#contours').scrollIntoView();
       };
       $('.choices').append(button);
     });
   }
   for(const [i,button] of [...$$('.choices button')].entries()) {
-    if(source.dataset.browse==='sculpt')button.removeAttribute('aria-pressed');
+    if(source.dataset.browse==='sculpt')button.setAttribute('aria-pressed',source.dataset.preset===contours[i].id);
     else button.setAttribute('aria-pressed',selected===i);
   }
   dialog.showModal();
@@ -351,35 +346,16 @@ function frame(now) {
 }
 new IntersectionObserver(([entry])=>{
   inView=entry.isIntersecting;
-  if(inView && scene) refine(pending);
+
   wake();
 }).observe(hero);
-document.addEventListener('visibilitychange',()=>{wake();refine(pending);});
+document.addEventListener('visibilitychange',wake);
 reduce.addEventListener('change',()=>{ phase=1; fitScene(); pause(reduce.matches); });
 pause(reduce.matches);
 
-// Only the selected composition is fetched on first paint. A new landscape
-// is decoded before crossfading to it, even on a slow connection.
-// Use the original installation photograph in both Houston orientations.
-const estatePhoto=$('#installation > img').src;
-const variants={
-  houston:[estatePhoto,estatePhoto],
-  coast:['coast/coast-base.webp','coast/phone-base.webp'],
-  alpine:['coast/alpine-base.webp','coast/alpine-tall-base.webp']
-};
-const detailViews={
-  coast:['coast/coast-hd.webp','coast/phone-hd.webp'],
-  alpine:['coast/alpine-hd.webp','coast/alpine-tall-hd.webp']
-};
-const stills={
-  houston:variants.houston,
-  coast:['coast/coast.webp','coast/phone.webp'],
-  alpine:['assets/alpine.webp','assets/alpine-tall.webp']
-};
-const ultraViews={coast:'coast/coast-uhd.webp',alpine:'coast/alpine-uhd.webp'};
-let activeCamera=camera, budget=8300000, misses=0, zooming=false;
-let lens, detail;
-
+// Native WebPs use the same image coordinates across orientations.
+const photos={coast:'coast/pacific-bluff.webp', alpine:'coast/lake-house.webp',houston:'coast/estate-oak.webp'};
+let activeCamera=camera, budget=8300000, misses=0, zooming=false, lens;
 // object-fit: cover aligns the excess with object-position, then CSS scales
 // the resulting image around transform-origin. Share that exact projection
 // with both shaders, rasterizing only the part visible in the viewport.
@@ -387,17 +363,14 @@ function frameCamera() {
   const {img,sx,sy,x,y,ox,oy}=lens;
   const z=new DOMMatrixReadOnly(getComputedStyle(img).transform).a;
   if(!tracking)return scene.camera(sx*z,sy*z,x*z+ox*(1-z),y*z+oy*(1-z));
-  const tall=img.naturalHeight>img.naturalWidth;
-  // Center the run of the ball. Clamp to the bounds of the photograph.
   const portraitUI=portrait.matches||(hero.clientWidth<=760 && hero.clientWidth<=hero.clientHeight);
-  const [cx,cy,span]=place==='houston'?[portraitUI?.672:.65,.773,.23]:place==='coast'?
-    (tall?[.642,.8,.22]:[.719,.72,.141]):(tall?[.555,.74,.36]:[.647,.68,.248]);
-  const zoom=Math.max(1,Math.min(2.54,(portraitUI?.77:.49)/(sx*span),2.7/sy));
+  const [cx,cy,span]=place==='houston'?[.626,.806,.206]:place==='coast'?[.594,.779,.181]:[.649,.835,.211];
+  const zoom=portraitUI ? Math.max(1,Math.min(1.95,.843/(sx*span))) : Math.max(1,Math.min(2.42,.47/(sx*span),2.7/sy));
   const f=tracking*tracking*(3-2*tracking);
   const offset=(wanted,center,scale)=>Math.min(0,Math.max(1-scale,wanted-center*scale));
   scene.camera(sx*(z+(zoom-z)*f),sy*(z+(zoom-z)*f),
-    (x*z+ox*(1-z))*(1-f)+f*offset(portraitUI?.50:.69,cx,sx*zoom),
-    (y*z+oy*(1-z))*(1-f)+f*offset(portraitUI?.63:.6,cy,sy*zoom));
+    (x*z+ox*(1-z))*(1-f)+f*offset(portraitUI?.50:.67,cx+(portraitUI?.022:0),sx*zoom),
+    (y*z+oy*(1-z))*(1-f)+f*offset(portraitUI?.64:.6,cy,sy*zoom));
 }
 function fitScene() {
   if(!scene)return;
@@ -409,59 +382,19 @@ function fitScene() {
   const [ox,oy]=css.transformOrigin.split(' ').map(parseFloat);
   const cover=Math.max(w/img.naturalWidth,h/img.naturalHeight);
   const sx=img.naturalWidth*cover/w,sy=img.naturalHeight*cover/h;
-  lens={img,sx,sy,x:(1-sx)*px/100,y:(1-sy)*py/100,ox:ox/w,oy:oy/h,
-        target:cover*devicePixelRatio*(shot?2.54:Number(css.getPropertyValue('--zoom')))};
+  lens={img,sx,sy,x:(1-sx)*px/100,y:(1-sy)*py/100,ox:ox/w,oy:oy/h};
   const ratio=Math.max(Math.min(1.35,2560/w),devicePixelRatio);
   scene.viewport(w*ratio,h*ratio,budget);
   frameCamera();
-  if(detail.started)refine(pending);
   wake();
 }
 new ResizeObserver(fitScene).observe(hero);
-navigator.connection?.addEventListener?.('change',()=>refine(pending));
 window.addEventListener('resize',fitScene);
 for(const event of ['transitionrun','transitionend','transitioncancel']) {
   hero.addEventListener(event,e=>{
     if(e.target!==lens?.img || e.propertyName!=='transform')return;
     zooming=e.type==='transitionrun';
     wake(); // Even a paused scene needs the last exact frame on exit.
-  });
-}
-
-// Select a tier from the crop's physical pixel demand, including the final
-// zoom. Keep the current texture live until the higher tier has decoded.
-function refine(token) {
-  if(token!==pending || !scene || !inView || document.hidden || !lens)return;
-  if(!detailViews[place])return;
-  const state=detail;
-  state.started=true;
-  const net=navigator.connection;
-  if(net?.saveData || /2g/.test(net?.effectiveType))return;
-  if(state.loading || state.level===2 || lens.target<.90)return;
-  const tall=lens.img.naturalHeight>lens.img.naturalWidth;
-  const ultra=!!ultraViews[place] && !tall && !state.failedUHD && scene.maxTexture>=5344 &&
-    hero.clientWidth>=1024 && lens.target*lens.img.naturalWidth>3344;
-  const level=ultra?2:1;
-  if(state.level>=level || (!ultra && state.failedHD))return;
-  const image=new Image();
-  state.loading=true;
-  image.fetchPriority='low';
-  image.src=ultra?ultraViews[place]:detailViews[place][Number(tall)];
-  image.decode().then(()=>{
-    if(state!==detail || !scene)return;
-    if(Math.max(image.naturalWidth,image.naturalHeight)>scene.maxTexture)
-      throw Error('Texture exceeds available GPU dimensions');
-    scene.upgrade(image);
-    state.level=level;
-    activeCamera.dataset.detail=ultra?'uhd':'ready';
-    wake();
-  }).catch(()=>{
-    if(ultra)state.failedUHD=true;
-    else state.failedHD=true;
-  }).finally(()=>{
-    state.loading=false;
-    // Re-evaluate after a resize during loading or fall back from UHD to HD.
-    if(state===detail)refine(token);
   });
 }
 
@@ -473,7 +406,7 @@ async function loadView(next,existing=false) {
     mount.className='camera';
     mount.dataset.place=next;
     mount.style.opacity=0;
-    img.src=variants[next][Number(portrait.matches)];
+    img.src=photos[next];
     img.alt=next==='houston'?'A private green beneath a live oak at a Houston home':next==='coast'?'A private green above the Pacific at sunset':'A putting green beside an alpine lake at sunset';
     mount.append(img);
   }
@@ -495,7 +428,7 @@ async function loadView(next,existing=false) {
   } catch(error) { console.warn('Using the still landscape.',error); }
   const old=activeCamera, prior=scene;
   activeCamera=mount;
-  detail={level:0};
+
   zooming=false;
   if(!existing) {
     $('.stage').append(mount);
@@ -525,12 +458,12 @@ async function loadView(next,existing=false) {
   $('.watch').lastChild.textContent='Watch it reshape';
   phase=1;
   fitScene();
-  setTimeout(()=>refine(token),450);
+
 }
 function showStill() {
   const fallback=new Image();
   fallback.alt=activeCamera.querySelector('img')?.alt || 'TerraPutt putting green at sunset';
-  fallback.src=stills[place][Number(portrait.matches)];
+  fallback.src=photos[place];
   activeCamera.replaceChildren(fallback);
   document.body.classList.add('still');
   $('.watch').lastChild.textContent='Explore contours';
@@ -539,7 +472,7 @@ for(const el of $$('[data-view]')) el.onclick=()=>{
   $('.location').focus();
   loadView(el.dataset.view);
 };
-portrait.addEventListener('change',()=>{arrival=loadView(place);});
+portrait.addEventListener('change',fitScene);
 arrival=loadView(place,true);
 
 // Defer the editor until the visitor approaches it.
@@ -553,12 +486,22 @@ const lazySculpt=new IntersectionObserver(([entry])=>{
 },{rootMargin:'900px'});
 lazySculpt.observe($('#sculpt'));
 
-const lazyModel=new IntersectionObserver(([entry])=>{
-  if(!entry.isIntersecting) return;
-  lazyModel.disconnect();
-  import('./relief.js').then(({createRelief})=>{model=createRelief($('#relief'),selected);});
-},{rootMargin:'440px'});
-lazyModel.observe($('#contours'));
+const practice=document.getElementById('practice');
+if(location.hash==='#headset'||(!location.hash&&window.tpOpenHeadset))practice.scrollIntoView({behavior:'instant'});
+const nearPractice=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)return;
+  nearPractice.disconnect();
+  import('./practice.js').then(({initPractice})=>initPractice(practice,photos,place));
+},{rootMargin:'660px'});
+nearPractice.observe(practice);
+
+// Keep existing links to the library pointing at the unified editor.
+function presetLink() {
+  if(location.hash==='#contours')$('#sculpt').scrollIntoView({behavior:'instant'});
+}
+addEventListener('hashchange',presetLink);
+if(document.readyState==='complete')presetLink();
+else addEventListener('load',presetLink,{once:true});
 
 // The installation panel shares the estate's flag, canopy and reflections.
 // Leave the photograph in place on unsupported hardware. Defer this second

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>TerraPutt — One green. Every break.</title>
-  <meta name="description" content="A private outdoor putting green that physically reshapes in seconds. Explore the contours and apply for a first installation in Houston.">
+  <meta name="description" content="A private outdoor putting green that reshapes on demand. Explore the contours and apply for a first installation in Houston.">
   <meta name="theme-color" content="#101b14">
   <link rel="canonical" href="https://terraputt.com/">
   <meta property="og:type" content="website">
@@ -24,6 +24,14 @@
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="coast/shore.css">
   <link rel="stylesheet" href="coast/sculpt.css">
+  <link rel="stylesheet" href="coast/practice.css">
+  <link rel="stylesheet" href="coast/lens.css">
+  <link rel="stylesheet" href="coast/headset.css">
+  <link rel="stylesheet" href="coast/picker.css">
+  <link rel="stylesheet" href="coast/speed.css">
+  <link rel="stylesheet" href="coast/pacebar.css">
+  <link rel="stylesheet" href="coast/feel.css">
+  <link rel="stylesheet" href="coast/session.css">
   <script type="module" src="coast/home.js"></script>
 </head>
 <body>
@@ -42,8 +50,8 @@
     <a class="brand" href="#home"><img src="assets/mark.svg" width="48" height="40" alt="">TerraPutt</a>
     <nav id="menu" aria-label="Main">
       <a href="#green">The Green</a>
-      <a href="#sculpt" class="js">Sculpt</a>
-      <a href="#contours">Contours</a>
+      <a href="#sculpt" class="js">Try the app</a>
+      <a href="#practice" class="js">Practice</a>
       <a href="#installation">Installation</a>
     </nav>
     <a class="pill" href="./apply.html">Request access <svg><use href="#out"/></svg></a>
@@ -53,16 +61,15 @@
   <main>
     <section id="home" aria-label="TerraPutt putting green">
       <div class="stage">
-        <div class="camera">
+        <div class="camera" data-place="coast">
           <picture>
-            <source media="(max-aspect-ratio: 10/11)" srcset="coast/phone-base.webp">
-            <img src="coast/coast-base.webp" fetchpriority="high" alt="A private green on a Pacific headland with a white flag above the sunlit surf">
+            <img src="coast/pacific-bluff.webp" fetchpriority="high" alt="A private green on a Pacific headland with a cypress overlooking the water at sunset">
           </picture>
         </div>
       </div>
       <div class="opening">
         <h1>One green.<br><em>Every break.</em></h1>
-        <p>A private putting green that reshapes itself<br class="desk"> in seconds, right from your phone.</p>
+        <p>A private putting green that reshapes itself<br class="desk"> with a tap on your phone.</p>
         <button class="watch js"><span class="round"><svg><use href="#play"/></svg></span>Watch it reshape</button>
         <noscript><a href="#green">Explore the green ↓</a></noscript>
       </div>
@@ -126,7 +133,7 @@
 
     <section id="green" class="editorial">
       <figure class="macro">
-        <img src="assets/dew.webp" loading="lazy" decoding="async" alt="Low sunlight catching a golf ball on the contours of a dew-covered green" width="1122" height="1402">
+        <img src="assets/dew-ball.webp" loading="lazy" decoding="async" alt="Low sunlight catching a golf ball on the contours of a dew-covered green" width="1637" height="2048">
       </figure>
       <div class="story">
         <div class="cap rule">The green</div>
@@ -135,12 +142,12 @@
         <button class="see-putts js"><span class="round"><svg aria-hidden="true"><use href="#play"/></svg></span>Compare three putts</button>
         <div class="answers">
           <details name="green" open>
-            <summary>Change the slope in seconds</summary>
+            <summary>Change the slope on demand</summary>
             <p>Go from a level green to a double break. The surface holds its shape until you change it again.</p>
           </details>
           <details name="green">
             <summary>Design a putt of your own</summary>
-            <p>Raise a ridge, soften a slope or carve a hollow. Start with a contour from the library or draw one by hand.</p>
+            <p>Raise a ridge, soften a slope or carve a hollow. Choose a preset in the app or draw a contour by hand.</p>
           </details>
           <details name="green" id="outside">
             <summary>Leave it out year-round</summary>
@@ -150,13 +157,19 @@
       </div>
     </section>
 
+    <noscript><p class="preset-list">Available contours include Double Plateau, Center Bowl, Backstop, Pinehurst Crown, Golden Bell, Flat, Uphill, Downhill, Sidehill Break, Whirlpool, The Crater, Serpentine and Three Terraces.</p></noscript>
     <section id="sculpt" class="js" aria-labelledby="sculpt-title">
       <div class="sculpt-copy">
         <div class="cap rule">The TerraPutt app</div>
         <h2 id="sculpt-title">Draw a contour.<br><em>Watch it rise.</em></h2>
-        <p id="sculpt-instructions">Drag across the map to raise a ridge or carve a hollow. See your design take shape as you draw.</p>
+        <p id="sculpt-instructions">Choose from 13 presets or drag on the map to raise a ridge or carve a hollow.</p>
+        <p id="preset-note" hidden><strong></strong> <span></span></p>
       </div>
       <figure class="sculpt-model">
+        <div class="preset-steps" hidden>
+          <button class="round" type="button" data-step="-1" aria-label="Previous preset"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          <button class="round" type="button" data-step="1" aria-label="Next preset"><svg aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
         <canvas id="sculpt-model" tabindex="0" aria-label="Your green in 3D. Drag or press the left and right arrow keys to rotate."></canvas>
         <figcaption><svg viewBox="0 0 32 19" aria-hidden="true"><path d="M9 15C-7 11 1 3 16 3s23 8 4 13m4-5-5 5 6 2"/></svg>Drag to rotate <span class="height-span">Low to high <bdi id="height-now"></bdi> / 4″</span></figcaption>
       </figure>
@@ -172,7 +185,7 @@
           <span id="sculpt-keys" class="sr">Use the arrow keys to move your brush and Space to draw. Press Control Z to undo.</span>
           <div class="sculpt-tools">
             <button type="button" data-edit="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-6 5 6 5M3 10h12a6 6 0 0 1 0 12h-4"/></svg>Undo</button>
-            <button type="button" data-browse="sculpt" aria-haspopup="dialog" disabled><svg aria-hidden="true"><use href="#tiles"/></svg>Presets</button>
+            <button type="button" data-browse="sculpt" aria-label="Choose from 13 presets" aria-haspopup="dialog" disabled><svg aria-hidden="true"><use href="#tiles"/></svg>Presets</button>
             <button type="button" data-edit="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5v6h6M3.8 10a8.5 8.5 0 1 1 1 6"/></svg>Reset</button>
           </div>
           <button type="button" class="sculpt-view">View on the green <svg aria-hidden="true"><use href="#out"/></svg></button>
@@ -181,34 +194,91 @@
       </div>
     </section>
 
-    <section id="contours" aria-label="Contour library">
-      <div class="collection-top">
-        <div class="cap rule">Contour library</div>
-        <button class="browse js" data-browse aria-haspopup="dialog"><svg><use href="#tiles"/></svg>Explore 13 examples</button>
-      </div>
-      <div class="exhibit">
-        <div class="model">
-          <div class="model-stage">
-            <canvas id="relief" tabindex="0" aria-label="Rotatable putting green. Drag or use left and right arrow keys to turn."></canvas>
-          </div>
-          <div class="rotate"><svg viewBox="0 0 32 19"><path d="M9 15C-7 11 1 3 16 3s23 8 4 13m4-5-5 5 6 2"/></svg>Drag to rotate</div>
+    <section id="practice" class="js" aria-labelledby="practice-title" data-phase="loading" data-hole="1" data-score="0">
+      <div class="nine-intro">
+        <div class="cap rule">Practice preview</div>
+        <h2 id="practice-title">One green.<br><em>Nine putts.</em></h2>
+        <p>Watch the green reshape for each putt. After nine, try a practice set built around the breaks you missed.</p>
+        <div class="setting-row">
+          <span class="cap" id="setting-label">Choose your landscape</span>
+          <button data-role="reset" hidden type="button">Start over</button>
         </div>
-        <div class="reading">
-          <div class="cap"><span class="num">01</span> / 13 &nbsp; — &nbsp; <span class="group">Features</span></div>
-          <h2 class="name">Double Plateau</h2>
-          <p>Two levels separated by a soft rise. Give the ball enough pace to clear the ridge and settle on the upper shelf.</p>
-          <div class="arrows js">
-            <button class="round prev" aria-label="Previous contour"><svg><use href="#right"/></svg></button>
-            <button class="round next" aria-label="Next contour"><svg><use href="#right"/></svg></button>
-            <button class="on-green">View on the green <svg><use href="#out"/></svg></button>
-          </div>
+        <div class="nine-stops" data-role="stops" role="group" aria-labelledby="setting-label">
+          <button type="button" data-stop="houston" disabled><img src="coast/estate-oak.webp" loading="lazy" alt=""><span>Houston Estate</span></button>
+          <button type="button" data-stop="alpine" disabled><img src="coast/lake-house.webp" loading="lazy" alt=""><span>Alpine Lake</span></button>
+          <button type="button" data-stop="coast" disabled><img src="coast/pacific-bluff.webp" loading="lazy" alt=""><span>Pacific Coast</span></button>
+        </div>
+        <div data-role="confirm" class="restart-prompt" hidden>
+          <span>Clear your score and start again?</span>
+          <button type="button" data-role="cancel">Keep playing</button>
+          <button type="button" data-role="clear">Start over</button>
         </div>
       </div>
-      <noscript>Flat · Uphill · Downhill · Sidehill Break · Backstop · Center Bowl · Double Plateau · Golden Bell · Pinehurst Crown · Whirlpool · The Crater · Serpentine · Three Terraces</noscript>
+      <div class="nine-score">
+        <div class="nine-meta">
+          <span class="cap" data-role="set">Mixed practice</span>
+          <span data-role="tally">0 of 9 made</span>
+        </div>
+        <ol aria-label="Scorecard" data-role="marks"></ol>
+        <div class="followup" data-role="follow" hidden>
+          <strong>Try a tailored session</strong>
+          <p data-role="lesson"></p>
+          <button type="button" class="practice-link" data-role="tailor">Practice these putts <svg aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
+      </div>
+      <div class="nine-game" role="group" aria-label="Interactive putting simulation">
+        <div class="nine-view">
+          <div class="nine-photo" aria-hidden="true"></div>
+          <canvas data-role="lawn" aria-label="Simulated putting green. Drag left or right to aim, or use the aim slider below."></canvas>
+          <div class="nine-caption">
+            <div class="cap" data-role="position"></div>
+            <h3 data-role="label"></h3>
+            <button class="nine-slope" type="button" data-role="slope" aria-label="Replay slope" disabled>
+              <canvas width="216" height="112" aria-hidden="true"></canvas>
+              <span>Replay slope</span>
+              <svg aria-hidden="true"><use href="#replay"/></svg>
+            </button>
+          </div>
+          <button type="button" data-role="guide" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.3" cy="18.6" r="2.1"/><path d="M5.8 15.1C10.5 4 14 13 19.5 4M14 4h6v6"/></svg>
+            <span>Show line</span>
+          </button>
+          <div class="nine-target" data-role="target" hidden></div>
+        </div>
+        <div class="nine-controls">
+          <div class="nine-aim">
+            <div class="nine-setting">
+              <label for="nine-angle">Aim</label>
+              <output for="nine-angle" data-role="angle">Straight</output>
+            </div>
+            <div class="nine-track"><input id="nine-angle" type="range" data-role="aim" min="-12" max="12" step="0.1" value="0" aria-describedby="nine-help" disabled></div>
+          </div>
+          <div data-role="outcome" hidden><strong></strong><span></span></div>
+          <button type="button" class="pill" data-role="putt" disabled><span>Putt</span><svg aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
+        <div class="nine-help" id="nine-help">Drag to aim or use the slider. The demo sets the pace.</div>
+        <div class="nine-summary">
+          <button type="button" class="nine-share" data-role="copy" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5Q3 3 3 5v8q0 2 2 2h.5"/></svg>
+            <span>Copy scorecard</span>
+          </button>
+          <span data-role="assists"></span>
+          <input type="text" data-role="fallback" readonly hidden aria-label="Copy your scorecard">
+        </div>
+        <span role="status" aria-live="polite" class="sr" data-role="live"></span>
+      </div>
+      <aside aria-labelledby="mr-title">
+        <div class="nine-mr-title">
+          <svg viewBox="0 0 40 26" aria-hidden="true"><path d="M3 9 8 3q12-3 24 0l5 6M3 9q17-4 34 0c1 2 2 8 0 12-2 3-8 3-11 1l-4-4q-2-2-4 0l-4 4c-3 2-9 2-11-1C1 17 2 11 3 9Z"/><path d="m7 13 4-1m18 0 4 1"/></svg>
+          <h3 id="mr-title">Mixed reality concept</h3>
+        </div>
+        <p>Shape the green with a gesture, test your read with a real swing of the mouse, or take on a simulated friend.</p>
+        <button class="practice-link" type="button" data-role="headset" aria-haspopup="dialog" aria-controls="lens" disabled><span>Step onto the green</span> <svg aria-hidden="true"><use href="#out"/></svg></button>
+      </aside>
     </section>
 
     <section id="installation">
-      <img alt="A putting green beside a reflecting pool under a live oak in a Houston garden at sunset" src="coast/houston-grounds.webp" loading="lazy" decoding="async" width="1672" height="941">
+      <img alt="A putting green beside a reflecting pool under a live oak in a Houston garden at sunset" src="coast/estate-oak.webp" loading="lazy" decoding="async" width="2048" height="1152">
       <div>
         <div class="cap rule">Houston, Texas</div>
         <h2>Made for<br><em>your grounds.</em></h2>
@@ -231,5 +301,163 @@
     </div>
     <div class="choices"></div>
   </dialog>
-</body>
-</html>
+  <dialog id="lens" aria-label="TerraPutt mixed reality concept">
+    <canvas class="pov" aria-label="First-person putting green. Hold and pull back. Swing forward through the ball to strike. Release to cancel." aria-describedby="mr-help" tabindex="0"></canvas>
+    <div class="pace-guide" aria-hidden="true" hidden>
+      <div class="pace-cap"></div><div class="pace-track"></div>
+      <div class="pace-contact"></div><div class="pace-bar"></div>
+      <div class="pace-face"></div>
+    </div>
+    <div class="optics" aria-hidden="true"></div>
+    <div class="vr-top">
+      <div class="vr-name">
+        <div><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M3 9 8 3q12-3 24 0l5 6M3 9q17-4 34 0c1 2 2 8 0 12-2 3-8 3-11 1l-4-4q-2-2-4 0l-4 4c-3 2-9 2-11-1C1 17 2 11 3 9Z"/><path d="m7 13 4-1m18 0 4 1"/></svg>Headset preview</div>
+        <button data-v="landscape" aria-expanded="false" aria-controls="vr-places"><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div id="vr-places" hidden class="vr-glass">
+          <button data-place-v="coast">Pacific Coast</button><button data-place-v="alpine">Alpine Lake</button><button data-place-v="houston">Houston Estate</button>
+        </div>
+      </div>
+      <div class="vr-tabs vr-glass" role="group" aria-label="Game mode">
+        <button data-mode="solo" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M8 19V3l12 4-12 4M5 16c-5 1-4 6 6 6s12-5 1-6"/></svg>Practice</button>
+        <button data-mode="friend" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2 20v-1a7 5.1 0 0 1 14 0v1M15 4.5a3.6 3.6 0 0 1 0 7M22 20v-1a6 5 0 0 0-4-4.8"/></svg>Play a friend</button>
+        <button data-mode="shape" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 16q6-3 9-8t11-1M2 20q8-1 13-8 2-3 7-1M2 11Q6 9 9 4m6 16q3-5 7-5"/></svg>Shape your shot</button>
+      </div>
+      <div class="vr-tools">
+        <button data-v="lines" aria-expanded="false" aria-controls="vr-guides" aria-pressed="true" title="Putting guides" aria-label="Putting guides"><svg viewBox="0 0 24 24"><path d="m2 18 5-12h10l5 12ZM10.5 6 9 18m4.5-12L15 18M6 9h12M4 13h16"/></svg></button>
+        <button data-v="sound" title="Shot sounds" aria-label="Shot sounds" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="audible" d="M16 9q2 3 0 6m3-9q5 6 0 12"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>
+        <button data-v="help" aria-label="How to play" title="How to play" aria-controls="mr-help" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M7.6 8a4.4 4 0 1 1 6 3.6c-1.3.55-1.8 1.3-1.8 2.7M11.8 18.1v.4" stroke-width="2"/></svg></button>
+        <button data-v="exit" aria-label="Close headset preview" title="Back to the site"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <div class="shot-browse">
+      <button class="vr-glass" data-v="library" aria-haspopup="dialog" aria-controls="shotbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Shot library</button>
+      <button class="vr-glass" data-v="look" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.4"/></svg><span>Read green</span></button>
+      <button class="vr-glass" data-v="record" aria-haspopup="dialog" aria-controls="putts"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" fill="currentColor"/></svg><span>Record 5 putts</span></button>
+      <button class="vr-glass" data-v="watch"><svg aria-hidden="true"><use href="#play"/></svg>Watch a stroke</button>
+    </div>
+    <div class="vr-distance" aria-hidden="true"><span></span><small></small></div>
+    <div class="roll-tag vr-glass" aria-hidden="true" hidden><span data-v="rollTitle"></span><b data-v="rollValue"></b></div>
+    <div class="vr-readout vr-glass">
+      <div class="swing-goal"><div><span>Target</span><button data-v="sensitivity" hidden>1.00× <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h15l-4-4M18 14H3l4 4"/></svg></button></div><b data-v="reference"></b></div>
+      <div class="vr-gauge"><i></i><em></em><b></b><u></u><span data-v="previous" hidden></span></div>
+      <div class="vr-meter-head"><span data-v="meterlabel">Your swing</span><b data-v="speed"></b></div>
+      <div class="vr-target"><span data-v="timing"></span><span data-v="aim"></span></div>
+      <button data-v="assist" aria-pressed="true" title="Soften small speed errors on mouse and touch swings"><span>Steady pace</span><i aria-hidden="true"></i></button>
+    </div>
+    <div class="vr-social vr-glass" hidden></div>
+    <div id="vr-guides" class="vr-glass" hidden>
+      <div><b>Putting guides</b><button data-v="guidesAll">Hide all</button></div>
+      <button data-guide="aim" aria-pressed="true"><i></i><span>Aim line<small>Start the ball along the dotted line.</small></span></button>
+      <button data-guide="path" aria-pressed="true"><i></i><span>Ball speed &amp; line<small>Select Read green to preview how the ball slows along the break.</small></span></button>
+      <button data-guide="grid" aria-pressed="true"><i></i><span>Slope grid<small>See how the surface rises and falls.</small></span></button>
+      <button data-guide="swing" aria-pressed="true"><i></i><span>Putter speed<small>Match the mint bar’s pace over your whole forward swing.</small></span></button>
+      <div class="vr-guide-actions"><button data-v="lesson"><svg><use href="#play"/></svg>Watch a stroke</button><button data-v="guideDone">Done</button></div>
+    </div>
+    <div class="shaper" hidden>
+      <div class="sh-head"><b data-v="brushstate">Point at the green</b><span data-v="brushhelp"></span></div>
+      <div class="sh-tools vr-glass" role="group" aria-label="Brush controls">
+        <button data-v="raise" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>Raise</button>
+        <button data-v="lower" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>Lower</button>
+        <span></span><button data-v="undo" aria-label="Undo edit" title="Undo edit" disabled><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 0 12H9"/></svg></button>
+        <button data-v="resetShape" disabled>Reset</button>
+      </div>
+      <button data-v="playShape">Play this putt<svg><use href="#right"/></svg></button>
+    </div>
+    <button class="vr-glass" data-v="editShape" hidden><svg viewBox="0 0 24 24"><path d="M2 16q6-3 9-8t11-1M2 20q8-1 13-8 2-3 7-1M2 11Q6 9 9 4m6 16q3-5 7-5"/></svg>Edit slope</button>
+    <section class="change-panel" hidden aria-label="Compare the same stroke on one green">
+      <div class="change-info">
+        <div class="change-facts" data-v="facts"></div>
+        <h2 data-v="changeTitle">Same stroke. New break.</h2>
+        <div class="change-key">
+          <span><i></i>Flat <b data-v="flatScore"></b></span>
+          <span><i></i><span data-v="slopeName"></span> <b data-v="slopeScore"></b></span>
+        </div>
+      </div>
+      <div class="change-actions">
+        <button class="vr-glass" data-v="repeatChange"><svg aria-hidden="true"><use href="#replay"/></svg>Replay change</button>
+        <button data-v="address"><span>Try this putt</span><svg aria-hidden="true"><use href="#right"/></svg></button>
+      </div>
+    </section>
+    <div class="vr-base">
+      <div class="vr-copy">
+        <strong data-v="instruction"></strong>
+        <span data-v="hint"></span>
+        <div class="vr-timeline" hidden>
+          <button data-v="hold" type="button" aria-label="Pause replay"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+          <input type="range" min="0" max="1000" step="1" value="0" data-v="scrub" aria-label="Shot replay position">
+          <output data-v="seconds"></output>
+        </div>
+      </div>
+      <div class="vr-actions">
+        <button data-v="review" aria-label="Review shot" class="vr-glass" hidden><svg aria-hidden="true"><use href="#replay"/></svg><span>Review shot</span></button>
+        <button data-v="compare" class="vr-glass" hidden>Compare with flat</button>
+        <button data-v="again" hidden>Retry</button>
+        <button data-v="stopLesson" hidden>End demo</button>
+        <button data-v="next">New shot <svg aria-hidden="true"><use href="#right"/></svg></button>
+      </div>
+    </div>
+    <section id="mr-help" hidden class="vr-glass" aria-label="Controls">
+      <button data-v="okay" aria-label="Dismiss instructions"><svg><use href="#close"/></svg></button>
+      <div>Mixed reality concept</div>
+      <h2>Take a putt.</h2>
+      <p><b>Read the break.</b> The dotted line shows your aim. The mint ball shows how fast an ideal putt rolls. Choose a contour in Shot library or use the grid button to adjust the guides.</p>
+      <p><b>Set your line.</b> Choose Read green to look toward the cup. Hold anywhere on the turf and drag right to draw back. Pull down to aim right or up to aim left. Your aim locks as you start forward.</p>
+      <p><b>Swing left.</b> Match the mint bar. Once you’re most of the way back to the ball, you can let go and let momentum carry the putter through. Release at the top to cancel.</p>
+      <p><b>Adjust the feel.</b> Select the multiplier by Target to switch between fitted and original sensitivity. Steady pace softens small speed errors. The gold mark shows your last swing.</p>
+      <button data-v="helpLesson"><svg><use href="#play"/></svg>Watch a stroke</button>
+      <p><b>Play a friend.</b> Watch Sam’s putt, then try to finish closer on the same slope.</p>
+      <p><b>Shape your shot.</b> Left-click to lift the turf or right-click to lower it. Hold to keep shaping. On a touchscreen, choose Raise or Lower and tap the green.</p>
+      <small>Keyboard · Focus the green. Aim with ↑ ↓. Hold Space to draw back and press ← to strike. Use + or − to set keyboard speed. In the editor, move with arrows and use + or − to shape.</small>
+    </section>
+    <div role="status" class="sr" data-v="live"></div>
+    <section class="rec-progress vr-glass" aria-label="Recording progress" hidden>
+      <div><strong data-v="count"></strong><span data-v="dots" aria-hidden="true"></span></div>
+      <button data-v="stopSet">Stop</button>
+    </section>
+    <dialog id="putts" aria-labelledby="set-title">
+      <button data-v="dismissSet" aria-label="Close session"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <div class="rec-kicker" data-v="setKicker"></div>
+      <h2 id="set-title"></h2>
+      <div data-v="introSet">
+        <p>Take five putts from the same spot. Swing at a comfortable pace and the ball will reset after each attempt.</p>
+        <div class="rec-lie">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 37V5L39 12L20 19M14 30C0 32 2 43 21 43S41 32 27 30"/><ellipse cx="20" cy="37" rx="4" ry="1.6"/></svg>
+          <div><strong data-v="lieName"></strong><span data-v="lieDesc"></span></div>
+        </div>
+        <p class="rec-note">Only putter movement and shot results are recorded. They stay in this tab until you clear them or reload. No screen, camera or audio capture.</p>
+        <button class="rec-primary" data-v="startSet">Start recording <svg aria-hidden="true"><use href="#right"/></svg></button>
+      </div>
+      <div data-v="recap" hidden>
+        <p data-v="advice"></p>
+        <div class="rec-log">
+          <div class="rec-columns"><span>Putt</span><span>Avg. speed</span><span>Aim error</span><span>Result</span></div>
+          <div data-v="rows"></div>
+          <div class="rec-key" data-v="bench"></div>
+        </div>
+        <div class="rec-fit" data-v="fitArea" hidden><p data-v="fitDetails"></p><button data-v="useFit"></button></div>
+        <div class="rec-footer">
+          <button data-v="copySet">Copy summary</button>
+          <button data-v="saveSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save shots</button>
+          <button data-v="clearSet">Clear</button>
+        </div>
+        <div data-v="shareStatus" role="status"></div>
+        <textarea data-v="copyText" aria-label="Shot summary" readonly hidden></textarea>
+        <button class="rec-primary" data-v="resumeSet">Keep practicing <svg aria-hidden="true"><use href="#right"/></svg></button>
+      </div>
+      <button data-v="resetFit" hidden>Restore original controls</button>
+    </dialog>
+    <dialog id="shotbook" aria-labelledby="book-title">
+      <div class="sb-top"><h2 id="book-title">Shot library</h2><span>13 contours</span>
+        <button data-v="closeBook" aria-label="Close shot library"><svg><use href="#close"/></svg></button>
+      </div>
+      <div class="sb-body">
+        <div class="sb-list" role="group" aria-label="Choose a contour"></div>
+        <div class="sb-detail">
+          <canvas width="860" height="420" aria-hidden="true"></canvas>
+          <div class="sb-info" aria-live="polite"><div data-v="profileStats"></div><h3 data-v="profileName"></h3><p data-v="profileText"></p></div>
+          <div class="sb-choose"><button data-v="playProfile"><span>Play this shot</span><svg><use href="#right"/></svg></button></div>
+        </div>
+      </div>
+    </dialog>
+  </dialog>
+</body></html>

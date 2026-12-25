@@ -50,13 +50,13 @@ function interpolate(samples,f) {
 }
 
 export function createPutt(gl,program,view) {
-  // Only the Pacific plates have a baked-in ball and long cast shadow.
+  // The photographed ball can be independent of the simulated starting lie.
   const {size:[width],horizon,eye,ball:[bx,by,r],bare:clean=false}=view;
   // The staff gives an observed shadow direction in each composition.
   const castAtCup=view.shadowX ?? (clean ? 4.6 : -5.9);
   // Match scene.terrain's plane frame, then rotate it into the line of
   // play for this camera. Both hole and ball stay fixed on the turf.
-  const focal=width>1000?1250:1020;
+  const focal=view.focal??1530;
   const ground=(x,y)=>[(x-width*.5)*eye/(y-horizon),focal*eye/(y-horizon)];
   const [cx,cz]=ground(...view.cup), [nx,nz]=ground(...view.near);
   const [ux,uz]=ground(bx,by+r*.9), distance=Math.hypot(cx-ux,cz-uz);
@@ -79,6 +79,7 @@ export function createPutt(gl,program,view) {
   const uniform=name=>gl.getUniformLocation(program,name);
   const ball=uniform('puttBall'), state=uniform('puttState'), cast=uniform('puttCast');
   gl.uniform4f(uniform('puttOrigin'),bx,by,r,clean?1:-1);
+  gl.uniform3fv(uniform('photoBall'),view.photoBall??[0,0,0]);
   const paths=[], points=[];
   samples.forEach(track=>{
     for(let i=0;i<=segments;i++){
@@ -106,7 +107,9 @@ export function createPutt(gl,program,view) {
     gl.uniform4f(state,stateIndex,progress,compare,drop);
     const point=interpolate(samples[index],t);
     gl.uniform4fv(ball,point);
-    gl.uniform2f(cast,castAtCup+.006*(point[0]-view.cup[0]),2.5);
+    // Small changes in perspective across the green keep the shadow
+    // aligned with the pole's cast direction throughout the roll.
+    gl.uniform2f(cast,castAtCup+.002*(point[0]-view.cup[0]),2.5);
   }
   update.contour=shape=>contours[putts.indexOf(shape)]||shape;
   return update;
@@ -114,6 +117,7 @@ export function createPutt(gl,program,view) {
 
 export const puttShader=`
 uniform vec4 puttOrigin, puttBall, puttState, puttBounds;
+uniform vec3 photoBall;
 uniform vec3 puttPath[${(segments+1)*3}];
 uniform vec2 puttCast;
 
@@ -144,14 +148,17 @@ vec3 puttTrace(vec2 p, vec3 c, int index, float progress, float opacity, float a
 
 vec3 puttPlate(sampler2D plate, vec2 p, vec2 resolution, vec3 c) {
   float aa=max(.01,length(fwidth(p))*.7071);
-  // Replace only the small footprint occupied by the photographed ball
-  // and its contact shadow before the green receives its dynamic lighting.
-  if(puttOrigin.w<0. && puttState.x>=0.) {
-    vec2 v=(p-puttOrigin.xy)/puttOrigin.z;
+  // Cover the Pacific photograph's short tap-in even when the tour
+  // is idle. Sample adjacent turf in the same light before applying
+  // the animated surface normals, so the repair follows the green.
+  vec3 src=photoBall;
+  if(src.z<=0. && puttOrigin.w<0. && puttState.x>=0.)src=puttOrigin.xyz;
+  if(src.z>0.) {
+    vec2 v=(p-src.xy)/src.z;
     if(abs(v.x)>8. || abs(v.y)>5.5) return c;
-    float m=min(length(v),puttSegment(v,vec2(.0,.76),vec2(-5.8,3.07)));
+    float m=min(length(v),puttSegment(v,vec2(.0,.76),vec2(-5.15,3.07)));
     if(m<2.) {
-      vec2 delta=vec2(-1.7,-3.1)*puttOrigin.z;
+      vec2 delta=vec2(-1.7,-3.1)*src.z;
       float lod=max(0.,log2(aa*float(textureSize(plate,0).x)/resolution.x)-.42);
       vec3 turf=textureLod(plate,(p+delta)/resolution,lod).rgb;
       c=mix(turf,c,smoothstep(1.29,2.,m));

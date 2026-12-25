@@ -30,14 +30,14 @@ p { font-size: clamp(17px,1.3vw,23px); line-height: 1.56; text-wrap: pretty; }
 .rule { display: flex; gap: 18px; align-items: center; }
 .rule:before { content: ""; width: 40px; height: 1px; background: #a68853; }
 .pill { display:inline-flex; gap: 24px; align-items: center; justify-content: center; padding: 0 24px; height: 52px; border-radius: 50px; background: var(--paper); color: var(--ink); font-size: 16px; font-weight: 510; }
-.pill svg, .on-green svg { width: 18px; transition: transform .35s var(--ease); }
+.pill svg { width: 18px; transition: transform .35s var(--ease); }
 .round { width: clamp(44px,3.35vw,60px); aspect-ratio: 1; border: 1px solid #ffffff96; border-radius: 50%; display: grid; place-items: center; }
 .prev svg { transform: rotate(180deg); }
 .arrows { display: flex; gap: 10px; align-items: center; }
 
 /* Masthead */
 .mast, .mast nav, .tour-head, .console, .player, .ambience, .location, .audio, .exit, .lines,
-.selected, .watch, .collection-top, .browse, .rotate, .on-green, .dialog-head, footer, footer > a { display: flex; align-items: center; }
+.selected, .watch, .dialog-head, footer, footer > a { display: flex; align-items: center; }
 .mast { position:fixed; inset:0 0 auto; z-index: 5; padding: clamp(21px,3.65vh,55px) var(--gutter); justify-content:space-between; color:white; transition: padding .4s var(--ease), background-color .3s, transform .45s var(--ease), visibility .45s; }
 .mast.solid, .mast.open { background: #101e18; padding-block: 12px; }
 .tour .mast { transform: translateY(-102%); visibility: hidden; }
@@ -79,7 +79,7 @@ h1 em, #installation em { color: #fff4d9; }
 .lines[aria-pressed=true] i:before { transform:translateX(15px); }
 .tour #home { height:100dvh; min-height:0; }
 .tour .camera { --zoom: 1.35; }
-.still .player, .still .on-green { display:none; }
+.still .player, .still .sculpt-view { display:none; }
 .still .console { justify-content:start; }
 .still .watch .round svg { display:none; }
 .still .watch .round:before { content:'↓'; font-size:21px; }
@@ -110,8 +110,8 @@ h1 em, #installation em { color: #fff4d9; }
 #places { position:absolute; bottom:calc(100% + 14px); width:244px; padding:20px; background:#112119f5; border-radius:16px; box-shadow:0 12px 45px #06130c4d; }
 #places .cap { color:#e9debf; margin:1px 0 12px; font-size:10px; }
 #places button { position:relative; display:flex; align-items:center; gap:14px; width:100%; min-height:58px; }
-#places i { width:64px; height:44px; border-radius:6px; background: url('coast-base.webp') center/cover; }
-#places [data-view=alpine] i { background-image:url('alpine-base.webp'); }
+#places i { width:64px; height:44px; border-radius:6px; background: url('pacific-bluff.webp') center/cover; }
+#places [data-view=alpine] i { background-image:url('lake-house.webp'); }
 #places [aria-pressed=true]:after, .choices [aria-pressed=true]:after { content:""; border:solid currentColor; border-width:0 1.6px 1.6px 0; width:6px; height:11px; transform:rotate(45deg); position:absolute; right:4px; }
 .descend { position:absolute; left:calc(50% - 24px); width:48px; height:50px; display:grid; place-items:center; }
 .descend svg { width:24px; height:36px; stroke-width:1.25; transition:transform .35s var(--ease); }
@@ -133,7 +133,7 @@ h1 em, #installation em { color: #fff4d9; }
 .story h2, #installation h2 { margin:clamp(28px,2.6vw,52px) 0; }
 .story em { color:#39573e; }
 dialog em { color:#42604a; }
-.story > p, .reading p, .answers p { max-width:44ch; color:#465247; }
+.story > p, .answers p { max-width:44ch; color:#465247; }
 .answers { margin-top:clamp(30px,3.5vw,75px); border-bottom:1px solid #192a202e; }
 details { border-top:1px solid #192a202e; }
 summary { list-style:none; font-size:clamp(17px,1.32vw,24px); font-weight:510; letter-spacing:-.012em; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:clamp(20px,1.65vw,34px) 0; }
@@ -141,24 +141,8 @@ summary:after { content:""; width:16px; height:16px; flex:none; background: line
 details[open] summary:after { background-size:100% 1px,0; }
 summary::-webkit-details-marker { display:none; }
 .answers p { margin:-.4em 0 1.65em; font-size:clamp(15px,1.11vw,20px); max-width:49ch; }
-#contours { background:var(--paper); color:var(--ink); padding: clamp(54px,5.3vw,128px) var(--inset); }
-.collection-top, .dialog-head { justify-content:space-between; }
-.browse,.on-green { gap:10px; font-size:clamp(15px,1.1vw,20px); font-weight:500; min-height:44px; }
-.browse svg { width:18px; }
-.exhibit { display:grid; grid-template-columns: 58fr 40fr; gap:5vw; align-items:center; margin-top:2vw; }
-.model { min-width:0; margin-left:-2.8vw; }
-.model-stage { aspect-ratio:1.48; }
-#relief { display:block; width:100%; height:100%; touch-action:pan-y; cursor:grab; }
-#relief:active { cursor:grabbing; }
-.rotate { justify-content:center; gap:12px; color:#566057; font-size:14px; }
-.rotate svg { width:32px; }
-.reading { padding-block:42px; }
-.reading .cap { color:#635838; }
-.reading h2 { font-size:clamp(42px,4.25vw,100px); margin:.44em 0; }
-.reading p { min-height:4.68em; max-width:38ch; }
-.reading .arrows { margin-top:clamp(24px,3vw,56px); }
-.reading .round, dialog .round { border-color:#18312765; }
-.on-green { margin-left:clamp(8px,1.25vw,36px); }
+.dialog-head { justify-content:space-between; }
+dialog .round { border-color:#18312765; }
 #installation { position:relative; isolation:isolate; display:flex; align-items:center; background:#112019; color:var(--paper); padding:clamp(84px,10vw,228px) var(--inset); min-height:80svh; }
 #installation > img { object-fit:cover; object-position:65% 50%; z-index:-2; }
 #installation > canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-2; }
@@ -186,15 +170,15 @@ dialog::backdrop { background:rgb(5 15 11 / .73); }
 @media (hover:hover) and (pointer:fine) {
   .mast nav a:hover:after { transform:scaleX(1); }
   .pill:hover { background:#fff; transform:translateY(-2px); }
-  .pill:hover svg, .on-green:hover svg { transform:translate(2px,-2px); }
+  .pill:hover svg { transform:translate(2px,-2px); }
   #home .round:hover, .watch:hover .round, .exit:hover .round { background:var(--paper); color:var(--ink); border-color:var(--paper); }
   .watch:hover .round { transform:scale(1.08); }
   .descend:hover svg { transform:translateY(6px); }
   .selected:hover,.cycle:hover,.ambience button:hover { color:#f0d5a1; }
-  .reading .round:hover,dialog .round:hover { background:var(--ink); color:white; }
+  dialog .round:hover { background:var(--ink); color:white; }
   .choices button:hover { background:#e8eade; }
 }
-@media (scripting:none) { .js,.model { display:none; } }
+@media (scripting:none) { .js { display:none; } }
 
 @media (max-width: 1110px) {
   .selected > span { font-size:18px; }
@@ -203,9 +187,6 @@ dialog::backdrop { background:rgb(5 15 11 / .73); }
   .console .round { width:42px; }
   .editorial { gap:6vw; grid-template-columns: 45fr 55fr; }
   .macro img { min-height:555px; object-fit:cover; }
-  .exhibit { gap:3vw; grid-template-columns: 52fr 48fr; }
-  .reading { padding-block:20px; }
-  .reading p { min-height:6.24em; }
 }
 @media (max-aspect-ratio: 5/4) and (min-aspect-ratio: 10/11) {
   .camera img { object-position: 81% 50%; }
@@ -221,11 +202,7 @@ dialog::backdrop { background:rgb(5 15 11 / .73); }
   .audio span:last-child, .descend { display:none; }
   .editorial { padding-inline:var(--gutter); }
   h2 { font-size:5.9vw; }
-  #contours { padding-inline: var(--gutter); }
   #green p { font-size:16px; }
-  .reading h2 { font-size:4.6vw; }
-  .reading p { font-size:16px; }
-  .on-green { font-size:14px; }
   .choices { grid-template-columns:repeat(2,1fr); }
 }
 @media (max-aspect-ratio:10/11) {
@@ -291,16 +268,6 @@ dialog::backdrop { background:rgb(5 15 11 / .73); }
   .cap { font-size:10px; }
   .rule { gap:12px; }
   .rule:before { width:28px; }
-  .browse { font-size:14px; gap:7px; }
-  #contours { padding-block:44px 68px; }
-  .exhibit { display:block; }
-  .model { margin:18px -4vw 38px; }
-  .model-stage { aspect-ratio:1.38; }
-  .rotate { font-size:13px; gap:8px; }
-  .reading { padding:0; }
-  .reading h2 { font-size:clamp(38px,9.6vw,65px); }
-  .reading p { min-height:4.68em; }
-  .on-green { margin-left:14px; font-size:15px; }
   #installation { min-height:84svh; align-items:end; padding:250px var(--inset) 56px; }
   #installation:after { background:linear-gradient(0deg,#06150ef7 5%,#06150eca 38%,#06150e08 86%); }
   #installation > img { object-position:74% 0%; }
@@ -404,7 +371,7 @@ dialog::backdrop { background:rgb(5 15 11 / .73); }
 .camera[data-place=houston] img { object-position:71% 50%; }
 .tour .camera[data-place=houston] { --origin:71% 83%; --zoom:1.1; }
 .putting .camera[data-place=houston] { --zoom:1; }
-#places [data-view=houston] i { background-image:url('houston-grounds.webp'); }
+#places [data-view=houston] i { background-image:url('estate-oak.webp'); }
 #places { max-height:calc(100dvh - 115px); overflow:auto; }
 #places button { font-size:15px; }
 .designing .tour-copy { display:block; position:absolute; left:var(--inset); top:24%; width:39%; }
@@ -458,4 +425,27 @@ dialog::backdrop { background:rgb(5 15 11 / .73); }
 @media (scripting:none) { #sculpt, .see-putts, .visit-estate, .mast .js { display:none; } }
 @media (prefers-reduced-motion: reduce) {
   *,*::after,*::before { transition:none!important; animation:none!important; scroll-behavior:auto!important; }
+}
+
+.opening .watch, .mast nav a, .opening p {text-shadow:0 1px 6px #07180d9c}
+/* One set of image coordinates keeps the pins and shadows aligned. */
+.camera[data-place=coast] img {object-position:64% 73%}
+.camera[data-place=alpine] img {object-position:68% 82%}
+.camera[data-place=houston] img {object-position:67% 80%}
+.tour:not(.putting) .camera {--origin:65% 86%; --zoom:1.13}
+#installation > img {object-position:67% 75%}
+@media(max-aspect-ratio:10/11){
+  .camera[data-place=coast] img {object-position:65.1% 76%}
+  .camera[data-place=alpine] img {object-position:72.65% 74%}
+  .camera[data-place=houston] img {object-position:70% 78%}
+  .tour:not(.putting) .camera {--zoom:1;--origin:50% 88%}
+  #installation > img {object-position:70% 50%}
+  #home:after {background:linear-gradient(180deg,#07140fd4, #07130e95 33%, #10191027 55%, transparent 67%, #0310090d 77%, #05130be0 100%)}
+  .opening {margin-top:max(92px,14svh);text-shadow:0 1px 8px #08160e55}
+  #installation:after {background:linear-gradient(0deg,#031309f5 5%,#06150ebb 47%,#07150c7d 64%,transparent 89%)}
+}
+@media(min-aspect-ratio:2/1){
+  .camera[data-place=coast] img {object-position:67% 84%}
+  .camera[data-place=alpine] img {object-position:67% 87%}
+  .camera[data-place=houston] img {object-position:67% 85%}
 }

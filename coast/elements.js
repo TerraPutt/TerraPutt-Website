@@ -8,68 +8,54 @@ float feather(float x, float a, float b, float w) {
   return smoothstep(a,a+w,x)*(1.-smoothstep(b-w,b,x));
 }
 
-// A shared gust front travels from left to right. Smaller branch ends
-// respond to shorter, faster eddies, while wood at the stem stays fixed.
-float treetips(vec2 p, bool coast, bool wide) {
+// The three 2048 x 1152 photographs share their coordinates across display
+// sizes. Keep movement on the hanging tips, away from trunks and buildings.
+float treetips(vec2 p, float site) {
   float x=p.x, y=p.y;
-  if(coast){
-    if(wide){
-      if(y>402. || x>1260.)return 0.;
-      float high=feather(x,303.,1250.,125.)*(1.-smoothstep(137.,208.,y));
-      float end=falloff((p-vec2(940.,111.))/vec2(279.,153.));
-      float low=falloff((p-vec2(430.,325.))/vec2(97.,51.));
-      float mid=falloff((p-vec2(555.,222.))/vec2(114.,55.));
-      return max(low*1.11,max(mid,high*(.29+.89*end)));
-    }
-    if(y>821.)return 0.;
-    float outboard=smoothstep(220.,780.,x);
-    float tip=falloff((p-vec2(343.,738.))/vec2(127.,62.));
-    return (1.-smoothstep(765.,821.,y))*max(tip,max(outboard,
-      .69*smoothstep(200.,425.,x)*smoothstep(404.,584.,y)));
+  if(site>.5){
+    // Overhanging Monterey cypress, including two branches below the crown.
+    if(y>420. || x<352. || x>1440.)return 0.;
+    float canopy=feather(x,352.,1440.,91.)*(1.-smoothstep(152.,244.,y));
+    float end=falloff((p-vec2(1174.,222.))/vec2(219.,108.));
+    float low=falloff((p-vec2(882.,351.))/vec2(115.,52.));
+    float mid=falloff((p-vec2(559.,182.))/vec2(105.,85.));
+    return max(max(.64*mid,low),max(end,canopy*(.24+.61*smoothstep(606.,1110.,x))));
   }
-  if(wide){
-    if(x>1020. && x<1343. && y>233. && y<378.){
-      return .46*feather(y,233.,375.,32.)*feather(x,1020.,1343.,32.);
-    }
-    if(x>832. || y>556.)return 0.;
-    float screen=(1.-smoothstep(319.,430.,x))*(1.-smoothstep(409.,540.,y));
-    float fir=feather(x,366.,577.,49.)*feather(y,76.,545.,66.);
-    float hinge=.12+.88*smoothstep(5.,57.,abs(x-443.));
-    float crown=falloff((p-vec2(445.,166.))/vec2(32.,76.));
-    float far=feather(x,563.,828.,24.)*feather(y,417.,540.,20.)*.49;
-    return max(far,max(max(fir*hinge,crown),screen*smoothstep(86.,298.,x)));
+  if(site<-.5){
+    // Houston live oak. Keep a wide margin above the sloping roof and chimney.
+    float roof=420.-max(x-1070.,0.)*.18-125.*smoothstep(1810.,1950.,x);
+    if(y>roof && x>917.)return 0.;
+    if(y>600.)return 0.;
+    float high=feather(x,290.,1350.,152.)*(1.-smoothstep(135.,301.,y));
+    float arch=falloff((p-vec2(1012.,328.))/vec2(234.,99.));
+    float right=smoothstep(1420.,1750.,x)*(1.-smoothstep(87.,342.,y));
+    float top=max(.75*high,max(.86*arch,right))*(1.-smoothstep(roof-57.,roof,y));
+    float far=feather(x,284.,892.,95.)*feather(y,327.,583.,64.);
+    return max(top,.42*far);
   }
-  if(x>524. && x<716. && y>904. && y<990.)return .37*feather(y,904.,990.,16.)*feather(x,524.,716.,17.);
-  if(y<147. || y>1116. || x>422.)return 0.;
-  float fir=feather(x,130.,272.,37.)*feather(y,770.,1091.,50.);
-  float tips=.18+.82*smoothstep(2.,35.,abs(x-184.));
-  float branch=feather(x,-35.,185.,54.)*feather(y,153.,1048.,90.);
-  float far=feather(x,251.,417.,16.)*feather(y,1005.,1104.,18.)*.45;
-  return max(far,max(branch, max(tips*fir,falloff((p-vec2(186.,820.))/vec2(16.,63.)))));
+  // Alpine spruce branches. Protect both main trunks, the ridge behind
+  // the left trees and the roofline behind the small waterside spruce.
+  if(x>1184. && x<1277. && y>441. && y<638.) {
+    return .37*feather(x,1184.,1277.,32.)*feather(y,441.,638.,40.);
+  }
+  if(x>626. || y>828.)return 0.;
+  float crown=(1.-smoothstep(523.,626.,x))*(1.-smoothstep(280.,684.,y));
+  float lower=feather(x,260.,587.,61.)*feather(y,384.,828.,94.);
+  float limb=smoothstep(18.,93.,abs(x-449.))*smoothstep(40.,110.,abs(x-171.));
+  return limb*max(.66*lower,.9*crown);
 }
 
-float foliage(vec3 c, bool coast) {
-  // Dark evergreen needles or their sunlit ochre tips. Mask both the
-  // current and incoming silhouettes so light sky can appear between them.
-  if(coast) {
-    float needle=1.-smoothstep(.058,.166,c.b);
-    float golden=smoothstep(.055,.155,c.g-c.b);
-    return max(needle,golden*(1.-smoothstep(.21,.36,c.b)));
-  }
-  float twig=1.-smoothstep(.058,.175,max(c.b,c.g*.82));
-  return max(twig,smoothstep(.016,.090,c.g-c.b));
+float foliage(vec3 c, float site) {
+  // Discriminate needles and leaves from sky, haze and distant land.
+  float green=smoothstep(.024,.098,c.g-c.b);
+  float twig=1.-smoothstep(.125,.25,max(c.b,c.g*.75));
+  float shade=1.-smoothstep(.19,site<-.5?.42:.31,c.b);
+  return max(twig,green*shade);
 }
 vec3 rustle(sampler2D plate, vec2 p, vec2 dims, float pacific, float t, vec3 base) {
   vec2 dx=dFdx(p)*.75/dims,dy=dFdy(p)*.75/dims;
-  bool coast=pacific>.5, wide=dims.x>1000.;
-  float weight;
-  if(pacific<0.) {
-    // Leaves at the ends of the live oak's limbs and across the far hedge.
-    float arch=feather(p.x,540.,1200.,110.)*(1.-smoothstep(142.,264.,p.y));
-    float edge=feather(p.x,1170.,1620.,90.)*(1.-smoothstep(0.,88.,p.y));
-    float trees=feather(p.x,370.,938.,86.)*feather(p.y,206.,457.,85.);
-    weight=max(max(.83*arch,.68*edge),.37*trees);
-  } else weight=treetips(p,coast,wide);
+  bool coast=pacific>.5;
+  float weight=treetips(p,pacific);
   if(weight<.008)return base;
   float phase=1.36*t-.0105*p.x+.003*p.y;
   float wind=.71+.21*sin(t*1.13-.0018*p.x)+.13*sin(1.89*t-.52);
@@ -79,9 +65,9 @@ vec3 rustle(sampler2D plate, vec2 p, vec2 dims, float pacific, float t, vec3 bas
   vec2 deflect=coast?vec2(.61*bend,-.96*bend+.29*cos(phase)):vec2(1.04*bend,.43*cos(phase*1.21));
   vec2 shift=weight*wind*(deflect+.41*flutter);
   vec3 tip=textureGrad(plate,(p-shift)/dims,dx,dy).rgb;
-  float cover=max(foliage(base,coast),foliage(tip,coast));
+  float cover=max(foliage(base,pacific),foliage(tip,pacific));
   // Keep rigid features outside the foliage mask at their original UV.
-  float gleam=1.+.036*weight*wind*(flutter.x-.5*flutter.y)*foliage(tip,coast);
+  float gleam=1.+.036*weight*wind*(flutter.x-.5*flutter.y)*foliage(tip,pacific);
   return mix(base,tip*gleam,cover);
 }
 
@@ -101,58 +87,36 @@ float flameJet(vec2 q, float t, float seed, float length0, float width) {
   return body*(.91+.13*sin(b)) + tip;
 }
 vec3 firelight(vec3 base, vec2 p, float wide, float t) {
-  vec2 center=mix(vec2(818.7,960.6),vec2(1519.6,317.15),wide);
-  vec2 q=(p-center)/mix(vec2(.605,.616),vec2(1.),wide);
-  if(q.x< -95. || q.x>82. || q.y< -48. || q.y>147.)return base;
-  float overlap=smoothstep(2.57,3.24,abs(q.x))*
-                smoothstep(1.6,2.5,abs(q.x+54.))*
-                smoothstep(3.4,4.3,abs(q.x-62.));
+  // Center on the logs in the downstairs fireplace. The left and right
+  // mullions are outside this crop. Only the glazed opening receives light.
+  vec2 q=vec2(p.x-1734.,664.-p.y);
+  if(abs(q.x)>20. || q.y< -6. || q.y>25.)return base;
+  float aperture=feather(q.x,-19.5,19.5,3.)*feather(q.y,-5.,24.,2.);
   float pulse=.47*sin(6.02*t+.85)+.26*sin(t*11.57)+.18*sin(17.63*t+.53)
              +.34*sin(2.22*t+.65*sin(t*4.17));
-  // Soft inverse-square spill on the hearth, the nearby seats and floor.
   vec3 warm=vec3(1.,.47,.13);
-  if(q.y>70.) {
-    // A thin, broken reflection, confined to the existing amber streaks.
-    float lane=falloff((q-vec2(-11.,130.))/vec2(4.,8.))
-              +.72*falloff((q-vec2(10.,134.))/vec2(7.,6.));
-    float amber=smoothstep(.09,.41,base.r-base.b);
-    return base+warm*amber*lane*.17*pulse;
-  }
-  float bounce=falloff((q+vec2(-2.,12.))/vec2(47.,29.));
-  float floorGlow=falloff((q-vec2(11.,39.))/vec2(15.,2.6));
-  vec3 c=base+warm*overlap*pulse*(.186*bounce*base.r+.056*floorGlow)
-               *feather(q.x,-95.,82.,17.)*feather(q.y,-48.,70.,12.);
-  float firebox=feather(q.x,-17.8,24.,3.)*feather(q.y,-21.8,1.75,2.)*overlap;
-  float sparks=feather(q.x,-18.,22.,4.)*feather(q.y,-2.45,.35,1.15)*overlap;
-  if(firebox+sparks<.0001)return c;
-  q.y=-q.y;
   vec2 eddy=q;
   float lift=q.y-26.*t;
-  q.x+=sin(lift*.68+sin(q.x*.93)+q.x*.26)*.26+.75*sin(lift*.24+q.x*.59);
-  q.y+=.52*cos(.82*q.x+.55*lift)+.19*sin(q.x*1.5-.84*lift);
-  float heat=flameJet(q-vec2(-9.8,.2),t,1.1,16.,2.54)
-            +flameJet(q-vec2(-5.5,.4),t,3.63,10.2,1.89)
-            +flameJet(q-vec2(6.1,0.),t,.62,17.3,2.86)
-            +flameJet(q-vec2(10.6,.52),t,4.28,10.6,1.92)
-            +flameJet(q-vec2(14.8,-.4),t,2.29,13.,2.5)
-            +flameJet(q-vec2(18.9,-.2),t,6.01,6.7,1.54);
-  q=eddy;
-  float core=heat+.22*falloff((q-vec2(3.,1.))/vec2(21.,2.65));
-  vec3 flame=vec3(.93*smoothstep(.015,.66,core),
-                  .91*smoothstep(.07,.91,core),
-                  .85*smoothstep(.46,1.16,core));
-  // Suppress the static flame in the photograph, keeping the textured
-  // back wall above, the logs below and the architecture in front.
-  vec3 embers=base*vec3(.99,.69,.42)*(.87+.11*pulse);
-  float plume=falloff((q-vec2(2.,.9))/vec2(21.,13.));
-  vec3 back=vec3(.152,.069,.017)+plume*vec3(.516,.163,.019)*(.94+.098*pulse);
-  back=mix(back,embers,.18);
-  vec3 outFire=back+flame+warm*sqrt(max(0.,heat))*.23;
-  float charred=1.-smoothstep(.07,.52,base.r);
-  float mask=firebox*(1.-charred*(1.-smoothstep(-.8,2.5,q.y)));
-  c=mix(c,outFire,mask);
-  c+=sparks*warm*(.062*pulse+.055*sin(q.x*2.56+t*4.1))*base.r;
-  return c;
+  eddy.x+=sin(lift*.68+sin(q.x*.93)+q.x*.26)*.26+.75*sin(lift*.24+q.x*.59);
+  eddy.y+=.52*cos(.82*q.x+.55*lift)+.19*sin(q.x*1.5-.84*lift);
+  float heat=flameJet(eddy-vec2(-10.,0.),t,1.1,6.6,1.8)
+            +flameJet(eddy-vec2(-5.,.4),t,3.63,13.2,2.2)
+            +flameJet(eddy,t,.62,18.7,3.1)
+            +flameJet(eddy-vec2(3.9,.3),t,4.28,13.6,1.9)
+            +flameJet(eddy-vec2(8.2,0.),t,2.29,7.7,1.75);
+  float core=heat+.22*falloff((q-vec2(0.,1.))/vec2(13.,2.65));
+  vec3 flame=vec3(.81*smoothstep(.015,.66,core),
+                  .74*smoothstep(.07,.91,core),
+                  .44*smoothstep(.46,1.16,core));
+  // Preserve the photographed coals and unlit back wall. Replace bright
+  // static flame between the logs and the lintel so it never doubles.
+  float plume=falloff((q-vec2(0.,4.))/vec2(13.,15.));
+  vec3 back=vec3(.143,.065,.023)+plume*vec3(.415,.135,.018)*(.96+.13*pulse);
+  vec3 outFire=back+flame+warm*sqrt(max(0.,heat))*.18;
+  float mask=smoothstep(-.1,2.7,q.y)*max(smoothstep(.36,.71,base.r),
+             max(smoothstep(0.,.12,heat),smoothstep(.035,.68,plume)));
+  vec3 bed=base+warm*pulse*.17*plume*base.r;
+  return mix(base,mix(bed,outFire,mask),aperture);
 }
 
 // Fine, fixed texture attached to the turf. Fade the highest frequencies

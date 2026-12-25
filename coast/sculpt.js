@@ -1,5 +1,24 @@
 import { createRelief } from './relief.js';
 import { limitRange } from './height.js';
+import { contours } from './contours.js';
+
+// Short coaching cues sit beside the editor. The landscape view retains
+// the full description from contours.js for an unmodified preset.
+const tips = {
+  plateau:'Carry the ridge and let the ball settle on the upper shelf.',
+  bowl:'Use the slope to feed the ball into the center.',
+  backstop:'Play past the cup and let the bank bring the ball back.',
+  pinehurst:'Aim along the crest to keep the ball from drifting off.',
+  goldenbell:'Give the ball enough speed to clear the false front.',
+  flat:'Use a straight putt to dial in your aim and pace.',
+  uphill:'Add a little pace to reach the cup.',
+  downhill:'Use a lighter touch and let gravity do the work.',
+  sidehill:'Aim higher on the slope for a slower putt.',
+  whirlpool:'Match your pace to the curve around the cup.',
+  crater:'Just clear the rim and let the ball fall toward the hole.',
+  serpentine:'Let the first bank guide the ball into the second turn.',
+  terraces:'Ease up so the ball can roll down both steps.'
+};
 
 // Metres. The perimeter, flag and ball match the rotatable scale model.
 const W=105, H=165, N=W*H, step=.08, halfX=52, halfY=82;
@@ -180,6 +199,20 @@ export function initSculpt(showInScene) {
   const tools=section.querySelectorAll('[data-brush]');
   const go=find('.sculpt-view');
   const heightNow=find('#height-now');
+  const picker=find('[data-browse="sculpt"]'), stepper=find('.preset-steps');
+  const note=find('#preset-note'), instructions=find('#sculpt-instructions');
+  let preset=null;
+  function identify(shape) {
+    preset=shape;
+    instructions.hidden=!!shape;
+    stepper.hidden=note.hidden=!shape;
+    picker.dataset.preset=shape?.id || '';
+    picker.setAttribute('aria-label',shape ? 'Change preset, currently '+shape.name : 'Choose from 13 presets');
+    if(shape) {
+      note.querySelector('strong').textContent=shape.name+'.';
+      note.querySelector('span').textContent=tips[shape.id];
+    }
+  }
   const plan=makePlan(map);
   const {mask,values}=createField();
   const history=[];
@@ -214,7 +247,7 @@ export function initSculpt(showInScene) {
   }
   function remember(snapshot=values.slice()) {
     if(history.length>=30)history.shift();
-    history.push(snapshot);
+    history.push({values:snapshot,preset});
   }
   function stamp({x,y}) {
     const cx=x/step+halfX, cy=y/step+halfY;
@@ -249,19 +282,26 @@ export function initSculpt(showInScene) {
   }
   function finish() {
     if(!stroke)return;
-    if(stroke.original.some((v,i)=>v!==values[i]))remember(stroke.original);
+    if(stroke.original.some((v,i)=>v!==values[i])) {
+      remember(stroke.original);
+      identify(null);
+    }
     stroke=null;
     announce('Contour updated.');
   }
   function useUndo() {
     finish();
     if(!history.length)return;
-    values.set(history.pop());schedule(true);announce('Last change undone.');
+    const prior=history.pop();
+    values.set(prior.values);
+    identify(prior.preset);
+    schedule(true);announce(preset ? preset.name+' restored.' : 'Last change undone.');
   }
   undo.onclick=useUndo;
   reset.onclick=()=>{
     finish();
-    if(span(values)>0)remember();
+    if(span(values)>0||preset)remember();
+    identify(null);
     values.fill(0);schedule(true);announce('The green is level.');
   };
   for(const tool of tools)tool.onclick=()=>{
@@ -272,7 +312,7 @@ export function initSculpt(showInScene) {
   };
   go.onclick=()=>{
     finish();
-    showInScene(surface(values.slice()),go);
+    showInScene(preset || surface(values.slice()),go);
   };
   map.addEventListener('pointerdown',event=>{
     if(!event.isPrimary||event.button!==0||stroke)return;
@@ -321,15 +361,22 @@ export function initSculpt(showInScene) {
   map.addEventListener('keyup',event=>{
     if((event.key===' '||event.key==='Enter')&&stroke?.id==='key')finish();
   });
-  return function loadPreset(shape) {
+  function loadPreset(shape) {
     finish();
+    if(shape===preset)return;
     remember();
+    identify(shape);
     for(let i=0;i<N;i++) {
       const x=(i%W-halfX)*step/3.5, y=(Math.floor(i/W)-halfY)*step/5.5;
       values[i]=shape.height(x,y)*mask[i];
     }
     limitRange(values);
     schedule(true);
-    announce(shape.name+' ready to edit.');
+    announce(shape.name+'. '+tips[shape.id]);
+  }
+  for(const button of stepper.querySelectorAll('button'))button.onclick=()=>{
+    const next=contours.indexOf(preset)+Number(button.dataset.step);
+    loadPreset(contours[(next+contours.length)%contours.length]);
   };
+  return loadPreset;
 }
